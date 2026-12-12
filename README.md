@@ -1,4 +1,15 @@
-# RPipe
+# Non-Monotonic Flow Matching
+
+**Zero-Backprop Bayesian Non-Monotonic Random-$t$ Sampling for Flow Matching**, built from the [DreamSoul-AI/RPipe](https://github.com/DreamSoul-AI/RPipe) research pipeline template.
+
+## Research Studies
+
+- [Synthetic 2D Zero-Backprop Bayesian & Time-Posterior Studies](studies/synthetic_2d_bayes/README.md): Single-chain non-monotonic random-$t$ Bayesian time policy, 6-feature ablation, exact Bayes time posterior $p^*(T \mid x)$, generic `TimeRefine` (9/9 sweep vs Euler/Heun/AB2), and blind unknown-noise restoration.
+- [SiT-XL/2 ImageNet 256×256 Studies](studies/sit_imagenet256/README.md): Pretrained `SiT-XL/2` (675M, downloaded via ModelScope into `.shared/models/modelscope/`) equal-NFE SOTA baseline suite (`NFE = 8, 12, 20`), Direct-FID Zero-Backprop calibration, static-vs-dynamic ablation, and generic time-posterior head $q_\phi(T \mid x)$ blind restoration.
+
+---
+
+## RPipe Pipeline Base (v0.5.1)
 
 **从一个可运行、可修改的研究流水线开始你的课题。**
 

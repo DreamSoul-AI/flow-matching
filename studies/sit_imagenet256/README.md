@@ -26,3 +26,17 @@ Zero-dependency pure-PyTorch experiments on pretrained **NYU SiT-XL/2 (675M)** +
 | **`ZeroBP_Bayes_AB2_FID`** | **37.93** | **24.96** | 12.23 |
 
 - **Blind Unknown-Noise Restoration (6 NFE, 64 unseen classes)**: At unknown `t = 0.60`, `Blind_qPhi` infers `0.594` automatically and restores `FID 347.28 → 35.41` (matching `Known_t_Oracle = 35.33` vs `Fixed(0.70) = 78.78`).
+
+## End-to-End predict-t Full-Pipeline FID (N=256, 64 unseen classes, cfg=2.0)
+
+| Method | NFE=8 | NFE=12 | NFE=20 |
+| :--- | :---: | :---: | :---: |
+| Euler_Uniform | 62.30 | 51.43 | 40.56 |
+| AB2_TimeShift_s3 | 28.35 | 16.49 | 6.57 |
+| PredictT_Euler_Query | 63.31 | 53.27 | 42.71 |
+| PredictT_Euler_ClockFree | 62.82 | 53.38 | 44.64 |
+| PredictT_AB2_ClockFree | 52.10 | 42.17 | 31.65 |
+| PredictT_AB2_Shift3_Query | 34.20 | 26.78 | 24.70 |
+
+Results JSON: predict_t_e2e_fid_results.json. Script: run_predict_t_e2e_fid.py (needs q_phi checkpoint from run_sit_time_posterior.py).
+

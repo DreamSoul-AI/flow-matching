@@ -41,7 +41,7 @@
 
 ## 证据与复跑
 
-[六个数据集逐模型指标](metrics.csv) · [例图的 64/128 候选明细](example_curves.csv) · [划分、权重和运行记录](meta.json) · [训练与验证](../../../studies/synthetic_2d_bayes/timeprime_candidate_posterior.py) · [绘图](../../../studies/synthetic_2d_bayes/plot_timeprime_posterior.py)
+[六个数据集逐模型指标](metrics.csv) · [例图的 64/128 候选明细](<../2026-12-14 原始运行产物归档.md#artifact-48>) · [划分、权重和运行记录](meta.json) · [训练与验证](../../../studies/synthetic_2d_bayes/timeprime_candidate_posterior.py) · [绘图](../../../studies/synthetic_2d_bayes/plot_timeprime_posterior.py)
 
 本地 CPU 双线程，含 Xₜ 的全套训练与验证约 47 秒。模型权重保存到指定的本地目录。以下命令用新的输出目录复跑，省略最后一个训练选项可复跑不提供 Xₜ 的消融。
 

@@ -1,6 +1,6 @@
 # MNIST 插值与查询时间分离
 
-2026-12-14 · [原始实验](<../2026-12-14 MNIST 起点与预算/README.md>) · [运行入口](../../../studies/mnist_origin/separate_times.py) · [逐组得分](scores.csv) · [配对差和区间](effects.csv) · [原始明细](paired.csv) · [环境与复核](meta.json)
+2026-12-14 · [原始实验](<../2026-12-14 MNIST 起点与预算/README.md>) · [运行入口](../../../studies/mnist_origin/separate_times.py) · [逐组得分](scores.csv) · [配对差和区间](effects.csv) · [原始明细](<../2026-12-14 原始运行产物归档.md#artifact-24>) · [环境与复核](meta.json)
 
 **固定起点下，调低混合系数有效，单独调早模型时间有害。** 该方向在三份模型、两种像素口径、两档剩余调用和替代后续网格下都一致。只调混合系数也优于两者一起调。这里的收益指像素分布指标降低，尚不能判断数字可读性或其他图像模型的效果。
 
@@ -44,12 +44,12 @@
 |8|27.85|27.85|5.80|
 |16|15.16|15.16|39.78|
 
-裁剪版使用同一批生成图像，把最终小于 −1 的像素设为 −1，大于 1 的设为 1，再重新评分。其余像素保持原值。裁剪应用于所有方法的最终图像。16 次时三组裁剪后依次为 30.01、30.01、11.39。完整的两种评分见 [三组汇总](euler-three-way/summary.csv) 和 [逐批配对分数](euler-three-way/paired.csv)。逐批最大像素误差见 [等价性校验](euler-three-way/equivalence.csv)。
+裁剪版使用同一批生成图像，把最终小于 −1 的像素设为 −1，大于 1 的设为 1，再重新评分。其余像素保持原值。裁剪应用于所有方法的最终图像。16 次时三组裁剪后依次为 30.01、30.01、11.39。完整的两种评分见 [三组汇总](euler-three-way/summary.csv) 和 [逐批配对分数](<../2026-12-14 原始运行产物归档.md#artifact-22>)。逐批最大像素误差见 [等价性校验](<../2026-12-14 原始运行产物归档.md#artifact-21>)。
 
-复查网格沿用四组实验中基准组的查询表，保留重复查询 0.5。该次 Euler 更新对应零步长，占用一次预算。均匀网格为上表，复查网格在汇总中标为 matched。[先前两组补跑明细](euler/paired.csv)
+复查网格沿用四组实验中基准组的查询表，保留重复查询 0.5。该次 Euler 更新对应零步长，占用一次预算。均匀网格为上表，复查网格在汇总中标为 matched。[先前两组补跑明细](<../2026-12-14 原始运行产物归档.md#artifact-23>)
 
 ```powershell
-python studies/mnist_origin/euler_baseline.py .tmp/mnist-origin-v1 'docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算' .tmp/mnist-euler-replay
+python studies/mnist_origin/euler_baseline.py .tmp/mnist-origin-v1 '.shared/artifacts/2026-12-14-pr2-run-detail/runs/2026-12-14 MNIST 起点与预算' .tmp/mnist-euler-replay
 ```
 
 ## 各份权重的配对差

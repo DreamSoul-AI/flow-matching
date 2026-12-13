@@ -43,10 +43,10 @@ t=0.25 且 B=1 时，把落点从均匀基线的 0.625 移到 0.4375 仍是前�
 - 主实验总调用数为前缀 8t、本次 1 次与后续 B 次之和。校准候选遍历和 32/64 次离线参考分别计，不纳入运行策略。每段后续调用用前向钩子核验，全程检查反解和直接 Euler 更新的逐步数值等价。报告的区间跨权重平均同种子配对差后用 12 个测试种子计算，未校正多重比较。
 - 两个分支当前使用离线校准的规则。样本条件只测试了一种初始噪声投影的分组。生成评估用像素指标，范围为此处三个中间时间、受限的候选与 MNIST 冻结模型。
 
-[推断校准](inference_cal.csv) · [推断测试](inference_test.csv) · [推断汇总](inference_summary.csv) · [决策校准](acquisition_cal.csv) · [决策测试](acquisition_test.csv) · [配对差与裁剪后评分](acquisition_summary.csv) · [环境](meta.json)
+[推断校准](<../2026-12-14 原始运行产物归档.md#artifact-29>) · [推断测试](<../2026-12-14 原始运行产物归档.md#artifact-30>) · [推断汇总](inference_summary.csv) · [决策校准](<../2026-12-14 原始运行产物归档.md#artifact-25>) · [决策测试](<../2026-12-14 原始运行产物归档.md#artifact-26>) · [配对差与裁剪后评分](acquisition_summary.csv) · [环境](meta.json)
 
 ```powershell
-$prior='docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算'
+$prior='.shared/artifacts/2026-12-14-pr2-run-detail/runs/2026-12-14 MNIST 起点与预算'
 python studies/mnist_origin/time_branches.py .tmp/mnist-origin-v1 $prior .tmp/mnist-branches-replay
 python studies/mnist_origin/conditioned_query.py .tmp/mnist-origin-v1 $prior .tmp/mnist-conditioned-replay
 ```

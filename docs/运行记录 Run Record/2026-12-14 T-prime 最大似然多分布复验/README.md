@@ -37,7 +37,7 @@
 
 ## 复跑和证据
 
-[运行入口](../../../studies/synthetic_2d_bayes/timeprime_mle_benchmark.py) · [逐种子结果](paired.csv) · [逐时刻及合并汇总](summary.csv) · [数据隔离、选定轮次、读法和模型哈希](meta.json)
+[运行入口](../../../studies/synthetic_2d_bayes/timeprime_mle_benchmark.py) · [逐种子结果](<../2026-12-14 原始运行产物归档.md#artifact-50>) · [逐时刻及合并汇总](summary.csv) · [数据隔离、选定轮次、读法和模型哈希](meta.json)
 
 CPU 2 个 Torch 线程，Torch 2.11.0+cu130、NumPy 2.3.5。复验用固定的 163100–163107 拟合、163108–163109 选轮次及读法，163120–163127 仅评测。首轮测试种子为 163110–163117。所有场共用对应起点，跨场并未合并成一个置信区间。程序检查候选格的最优性、各方法误差的有限性以及连续 Oracle 的逐样本最优界。初跑和复验内部计时分别约 11 秒。使用未存在的输出目录，去掉最后一个选项即可复跑首轮。
 

@@ -32,7 +32,7 @@
 
 ## 证据与复跑
 
-[逐主干及种子指标](by_seed.csv) · [最终汇总](summary.csv) · [配对差及区间](paired_deltas.csv) · [校准时刻的真实状态差](stage.csv) · [失败轨迹](failure_paths.csv) · [耗时](runtime.csv) · [数据与锁定记录](meta.json)
+[逐主干及种子指标](by_seed.csv) · [最终汇总](summary.csv) · [配对差及区间](paired_deltas.csv) · [校准时刻的真实状态差](stage.csv) · [失败轨迹](<../2026-12-14 原始运行产物归档.md#artifact-44>) · [耗时](runtime.csv) · [数据与锁定记录](meta.json)
 
 [运行脚本](../../../studies/synthetic_2d_bayes/ring_timeprime_closed_loop.py)。使用原数值环境、CPU 两线程、Torch 2.11.0+cu130。指定未存在的输出目录。
 

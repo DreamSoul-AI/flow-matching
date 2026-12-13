@@ -30,9 +30,9 @@
 
 Ring 的[固定起点复核](<../2026-12-13 固定与反解起点/留一权重复核.md>)在三份权重中两份受益。它使用固定初始噪声重新混合，操作和带着宽探新状态做反向 Euler 不同。[反解起点的 Ring 回退](<../2026-12-13 Euler 重新插值/README.md>)在 8 次有限回退时均值改善，配对区间仍跨零。当前对照涉及不同模型、预算、规则与指标，无法单独归因于数据集。
 
-[脚本](../../../studies/mnist_origin/probe_ablation.py) · [逐组指标](paired.csv) · [配对差与区间](summary.csv) · [各样本落点误差](landing.csv)
+[脚本](../../../studies/mnist_origin/probe_ablation.py) · [逐组指标](<../2026-12-14 原始运行产物归档.md#artifact-34>) · [配对差与区间](summary.csv) · [各样本落点误差](<../2026-12-14 原始运行产物归档.md#artifact-33>)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 python studies/mnist_origin/probe_ablation.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 长轨迹局部差值" "$root/2026-12-14 MNIST Bayesian 远探与回退" .tmp/mnist-probe-ablation-replay
 ```

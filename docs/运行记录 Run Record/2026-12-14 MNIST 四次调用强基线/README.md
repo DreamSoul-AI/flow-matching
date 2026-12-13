@@ -15,9 +15,9 @@
 
 改进已跨越校准 Euler 基线，但相同调用预算下 AB2 仍占优。样本条件策略尚未验证，此处只是固定早期状态下的两次修改，评估范围是冻结的三份 MNIST 权重与像素指标。
 
-[逐批结果](paired.csv) · [均值与配对差区间](summary.csv) · [运行入口](../../../studies/mnist_origin/compare_four_call.py)
+[逐批结果](<../2026-12-14 原始运行产物归档.md#artifact-13>) · [均值与配对差区间](summary.csv) · [运行入口](../../../studies/mnist_origin/compare_four_call.py)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 python studies/mnist_origin/compare_four_call.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 反解起点时间网格" "$root/2026-12-14 MNIST 时间推断与下一步决策/heldout" .tmp/mnist-four-call-replay
 ```

@@ -31,9 +31,9 @@
 
 固定起点上一次预测为 y_prev，新预测为 y。将实际时间保持在 t 再插值时，状态仍改变 t(y−y_prev)。因此缩小时间间隔本身无法缩小这项变化。Euler 的状态更新为 (s−t)(y−x_t)/(1−t)，在同一时刻的改变量为零。长网格给模型增加了更多接近终点的反馈次数。实测显示，这些冻结模型在该反馈下会放大输出幅度。诊断没有进一步区分网络结构、训练分布偏移和具体放大方向。限幅只验证反馈放大的作用，像素评分与同一批 MNIST 权重限制了外推。
 
-[逐组分数](paired.csv) · [均值与区间](summary.csv) · [中间预测](trajectory.csv) · [固定时间诊断](constant_time.csv) · [等价校验](equivalence.csv) · [环境](meta.json)
+[逐组分数](<../2026-12-14 原始运行产物归档.md#artifact-37>) · [均值与区间](summary.csv) · [中间预测](<../2026-12-14 原始运行产物归档.md#artifact-38>) · [固定时间诊断](<../2026-12-14 原始运行产物归档.md#artifact-35>) · [等价校验](<../2026-12-14 原始运行产物归档.md#artifact-36>) · [环境](meta.json)
 
 ```powershell
-python studies/mnist_origin/long_rollout.py .tmp/mnist-origin-v1 'docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算' .tmp/mnist-long-replay
+python studies/mnist_origin/long_rollout.py .tmp/mnist-origin-v1 '.shared/artifacts/2026-12-14-pr2-run-detail/runs/2026-12-14 MNIST 起点与预算' .tmp/mnist-long-replay
 python studies/mnist_origin/plot_long_rollout.py .tmp/mnist-long-replay
 ```

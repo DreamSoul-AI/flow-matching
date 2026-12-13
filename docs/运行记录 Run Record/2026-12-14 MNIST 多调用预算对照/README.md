@@ -20,9 +20,9 @@
 
 只改 s 的策略在 8 次及以上都选择原落点。8 次联合也使用原落点，16、32、64 次联合才有小幅落点增益。联合 4、8、16 次领先校准 Euler，32、64 次落后。AB2 在裁剪评分下五档均领先联合组，三份权重方向一致。64 次的原始图像评分有相反排序，联合 15.66、AB2 18.61，裁剪前后的指标应保持各自口径。以上只比较固定模型和早期一次操作。
 
-[校准明细](calibration.csv) · [测试明细](test.csv) · [均值与配对区间](summary.csv) · [环境](meta.json) · [脚本](../../../studies/mnist_origin/compare_budgets.py)
+[校准明细](<../2026-12-14 原始运行产物归档.md#artifact-14>) · [测试明细](<../2026-12-14 原始运行产物归档.md#artifact-15>) · [均值与配对区间](summary.csv) · [环境](meta.json) · [脚本](../../../studies/mnist_origin/compare_budgets.py)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 python studies/mnist_origin/compare_budgets.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 时间推断与下一步决策/heldout" "$root/2026-12-14 MNIST 四次调用强基线" .tmp/mnist-budget-replay
 ```

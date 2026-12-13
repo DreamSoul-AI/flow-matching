@@ -35,10 +35,10 @@
 
 当前实现根据校准残差估计各候选的代理损失方差，并纳入后验系数抽样。后续可把“校准 variance”作为独立假设，尤其检验预测区间能否覆盖真实候选间的收益差，以及用这个不确定性决定是否值得花一次调用做远探。需要独立校准和留出覆盖检查。现有结果限于两个宽探位置、一次条件化选择与当前核代理。
 
-[采样脚本](../../../studies/mnist_origin/bayesian_probe.py) · [划分](split.json) · [宽探校准](probe_calibration.csv) · [锁定后验](posterior.json) · [测试指标](summary.csv) · [按权重配对](by_model.csv) · [样本动作](paths.csv) · [实际查询时间](routes.csv) · [耗时](timing.json) · [图源](../../../studies/mnist_origin/plot_bayesian_probe.py)
+[采样脚本](../../../studies/mnist_origin/bayesian_probe.py) · [划分](split.json) · [宽探校准](probe_calibration.csv) · [锁定后验](posterior.json) · [测试指标](summary.csv) · [按权重配对](by_model.csv) · [样本动作](<../2026-12-14 原始运行产物归档.md#artifact-02>) · [实际查询时间](routes.csv) · [耗时](timing.json) · [图源](../../../studies/mnist_origin/plot_bayesian_probe.py)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 $out='.tmp/mnist-bayesian-probe-replay'
 python studies/mnist_origin/bayesian_probe.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 长轨迹局部差值" $out
 python studies/mnist_origin/plot_bayesian_probe.py $out C:/Windows/Fonts/msyh.ttc

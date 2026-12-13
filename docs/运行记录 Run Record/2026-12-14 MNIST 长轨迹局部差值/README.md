@@ -35,7 +35,7 @@
 
 三个冻结 MNIST 权重，CPU float32 两线程。官方测试集按 153000 打乱，排除前两份最近对照的图像。16 批各 96 点，相互分离。噪声种子 153100–153103 用于校准，153104–153115 用于测试。所有实际生成的调用数用钩子核对。局部子步参考只用于诊断。后加的密度候选属于同轮校准与测试，三份权重共用同一批校准参考，尚未作新的独立复验。配对区间跨三份权重平均后按 12 个种子计算，未校正多重比较。
 
-[局部差值记录](defects.csv) · [历史曲率曲线](error_profile.csv) · [分配结果和区间](error_grid_summary.csv) · [在线规则补测](active_summary.csv) · [初始对照](summary.csv) · [划分](split.json) · [实现](../../../studies/mnist_origin/long_step_defect.py)
+[局部差值记录](<../2026-12-14 原始运行产物归档.md#artifact-41>) · [历史曲率曲线](error_profile.csv) · [分配结果和区间](error_grid_summary.csv) · [在线规则补测](active_summary.csv) · [初始对照](summary.csv) · [划分](split.json) · [实现](../../../studies/mnist_origin/long_step_defect.py)
 
 ## 64 次查询和同起点轨迹
 
@@ -48,6 +48,6 @@
 使用权重 143100 和留出噪声种子 153104 的第一个起点。左侧是两条真实 784 维状态轨迹共同投影到二维的结果。右侧在相同时间从各自线段插值读取图像，显示前裁剪。该复跑核对实际查询次数和时间，并核对整批按误差分配的留出分数。[出图脚本](../../../studies/mnist_origin/plot_long_step_path.py)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 python studies/mnist_origin/long_step_defect.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 多调用预算对照/split.json" "$root/2026-12-14 MNIST 同状态剩余预算/固定后续网格/split.json" .tmp/mnist-long-defect-replay
 ```

@@ -26,10 +26,10 @@
 
 官方测试图像按 155000 抽取 16 个不重叠批次，每批 96 张，排除长轨迹和上一轮 Bayesian 远探用过的参考图像。噪声 155100–155103 校准，155104–155115 留出。固定分批及后验均保存后再执行留出。所有组均核对前缀和实际生成的调用数，探查计入总数，恢复保存状态无需额外调用。后验、分批和参数锁定后，首次测试因每样本不同时间的张量维度不匹配中断。修正维度后直接从已锁定的校准文件重启测试。CPU 两线程的主测试耗时约 46 秒。配对区间按测试种子跨三份权平均后计算，未量化重新训练的不确定性。
 
-[划分](split.json) · [锁定后验](posterior.json) · [校准候选](calibration.csv) · [测试明细](test.csv) · [汇总及配对区间](summary.csv) · [逐样本动作](paths.csv) · [调用轨迹](routes.csv) · [去门槛复查](mean_only_summary.csv) · [脚本](../../../studies/mnist_origin/probe_value.py)
+[划分](split.json) · [锁定后验](posterior.json) · [校准候选](<../2026-12-14 原始运行产物归档.md#artifact-16>) · [测试明细](<../2026-12-14 原始运行产物归档.md#artifact-20>) · [汇总及配对区间](summary.csv) · [逐样本动作](<../2026-12-14 原始运行产物归档.md#artifact-19>) · [调用轨迹](routes.csv) · [去门槛复查](mean_only_summary.csv) · [脚本](../../../studies/mnist_origin/probe_value.py)
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 $script='studies/mnist_origin/probe_value.py'
 $weights='.tmp/mnist-origin-v1'
 $prior="$root/2026-12-14 MNIST 起点与预算"

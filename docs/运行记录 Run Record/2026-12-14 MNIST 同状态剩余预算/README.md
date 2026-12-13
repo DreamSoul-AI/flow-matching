@@ -29,11 +29,11 @@ Euler 分别按预算选在 t=0.75 的两档改善 0.55、0.23，三份权重方
 
 早期剩一次选 s=0.34375，最后一段的 AB2 历史系数 c=3.5。用上一阶段实验采用的 1.5 上限重放冻结的落点，剩一次的选时组变为 40.32，同后续网格对照为 32.91，收益反转。早期剩三次的选时组仍然领先，32.67 对 36.50。限幅结果未重新校准 s。强早期少步收益依赖变步长的历史系数及具体度量，不能归因于纯粹的落点选择。报告给出三份权重的配对差与原始评分，仍限于此处的冻结模型。
 
-[新划分](固定后续网格/split.json) · [校准结果](固定后续网格/calibration.csv) · [锁定参数](固定后续网格/choices.json) · [逐组评测](固定后续网格/test.csv) · [配对差和区间](固定后续网格/summary.csv) · [历史系数限幅重放](固定后续网格/cap_sensitivity.csv) · [脚本](../../../studies/mnist_origin/budget_positions.py)
+[新划分](<../2026-12-14 原始运行产物归档.md#artifact-11>) · [校准结果](<../2026-12-14 原始运行产物归档.md#artifact-09>) · [锁定参数](固定后续网格/choices.json) · [逐组评测](<../2026-12-14 原始运行产物归档.md#artifact-12>) · [配对差和区间](固定后续网格/summary.csv) · [历史系数限幅重放](<../2026-12-14 原始运行产物归档.md#artifact-10>) · [脚本](../../../studies/mnist_origin/budget_positions.py)
 
 配对区间以同一噪声和图像参考比较。汇总先跨三份权重平均，再按 12 个测试种子计算双侧 95% t 区间。未校正多重比较，未计重新训练不确定性。
 
 ```powershell
-$root='docs/运行记录 Run Record'
+$root='.shared/artifacts/2026-12-14-pr2-run-detail/runs'
 python studies/mnist_origin/budget_positions.py .tmp/mnist-origin-v1 "$root/2026-12-14 MNIST 起点与预算" "$root/2026-12-14 MNIST 多调用预算对照" .tmp/mnist-position-budget-replay
 ```

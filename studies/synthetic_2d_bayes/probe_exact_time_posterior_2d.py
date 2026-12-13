@@ -1,4 +1,4 @@
-"""
+r"""
 First-Principles 2D Synthetic Study (Ring & Two-Rings):
   Exact Bayesian Posterior over Time p*(T | x) in Flow Matching!
 
@@ -10,7 +10,7 @@ Zero heuristics, zero FFT, zero HPO:
       p*(T | x) \propto p_T(x) * p(T)
   on a fine 101-point grid T in [0.01, 0.99]!
 
-We test on BOTH Ring and Two-Rings (OT-FM v-prediction MLP, strictly equal NFE K in {6, 8, 12}):
+We test on Ring and Two-Rings (paired x1 prediction, NFE K in {6, 8, 12}):
   1. Measure the EXACT state-time mismatch (E[T | x_k] - t_k) AND extrapolated x1_hat true time E[T | x1_hat]!
   2. Test whether feeding the EXACT Bayes time T*(x_k) (MAP / Posterior Mean / Posterior Sample T ~ p*(T | x_k))
      into v_theta(x_k, T) improves MMD^2 & exact NLL over standard Euler at equal NFE!
@@ -30,7 +30,7 @@ import torch.nn.functional as F
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 REPO_ROOT = Path(__file__).resolve().parents[2]
-OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior"
+OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior_x1"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
@@ -116,7 +116,7 @@ def compute_exact_nll(x: torch.Tensor, data_ref: torch.Tensor, sigma: float = 0.
 
 
 # ==============================================================================
-# 3. Clean 2D Flow Matching Velocity Network v_theta(x, t) + Amortized q_phi(T | x)
+# 3. Direct endpoint predictor and amortized q_phi(T | x)
 # ==============================================================================
 class FlowMLP(nn.Module):
     def __init__(self, hidden: int = 256):
@@ -135,6 +135,18 @@ class FlowMLP(nn.Module):
         return self.net(torch.cat([x, t_emb], dim=-1))
 
 
+class EndpointIntegrator(nn.Module):
+    """Keep the historical solver interface while learning only paired endpoints."""
+    def __init__(self, endpoint):
+        super().__init__()
+        self.endpoint = endpoint
+
+    def forward(self, x, t):
+        if torch.any((t < 0) | (t >= 1)):
+            raise ValueError("Endpoint-to-velocity conversion requires 0 <= t < 1")
+        return (self.endpoint(x,t)-x)/(1-t[:,None])
+
+
 class AmortizedTimePosterior(nn.Module):
     """100% domain-general amortized posterior q_phi(T | x) outputting categorical probs over G time bins!"""
     def __init__(self, n_bins: int = 101, hidden: int = 128):
@@ -151,9 +163,9 @@ class AmortizedTimePosterior(nn.Module):
 
 def train_fm_and_time_head(sample_fn, steps: int = 4000, batch_size: int = 512, seed: int = 42):
     torch.manual_seed(seed)
-    v_net = FlowMLP(hidden=256).to(DEVICE)
+    endpoint = FlowMLP(hidden=256).to(DEVICE)
     t_head = AmortizedTimePosterior(n_bins=101, hidden=128).to(DEVICE)
-    opt_v = torch.optim.AdamW(v_net.parameters(), lr=1e-3, weight_decay=1e-4)
+    opt_x1 = torch.optim.AdamW(endpoint.parameters(), lr=1e-3, weight_decay=1e-4)
     opt_t = torch.optim.AdamW(t_head.parameters(), lr=2e-3, weight_decay=1e-4)
     t_grid = torch.linspace(0.0, 1.0, 101, device=DEVICE)
 
@@ -164,17 +176,17 @@ def train_fm_and_time_head(sample_fn, steps: int = 4000, batch_size: int = 512, 
         t = t_grid[t_idx]
         xt = (1.0 - t[:, None]) * x0 + t[:, None] * x1
 
-        opt_v.zero_grad(set_to_none=True)
-        loss_v = F.mse_loss(v_net(xt, t), x1 - x0)
-        loss_v.backward()
-        opt_v.step()
+        opt_x1.zero_grad(set_to_none=True)
+        loss_x1 = F.mse_loss(endpoint(xt, t), x1)
+        loss_x1.backward()
+        opt_x1.step()
 
         opt_t.zero_grad(set_to_none=True)
         loss_t = F.cross_entropy(t_head(xt), t_idx)
         loss_t.backward()
         opt_t.step()
 
-    return v_net.eval(), t_head.eval()
+    return EndpointIntegrator(endpoint).eval(), t_head.eval()
 
 
 # ==============================================================================
@@ -293,6 +305,8 @@ def _eval_experiment_on_dataset(name: str, sample_fn, v_net, t_head):
                         t_eval = t_bins_101[torch.multinomial(q_probs, 1).squeeze(1)]
                     else:
                         t_eval = (q_probs * t_bins_101[None, :]).sum(dim=1)
+                # A sampled final class cannot serve as the start of an ODE step.
+                t_eval = t_eval.clamp_max(0.99)
                 back_steps += int((t_eval < prev_t).sum().item())
                 total_steps += len(x)
             prev_t = t_eval

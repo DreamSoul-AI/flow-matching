@@ -1,6 +1,10 @@
 # 研发文档导航
 
-研发流水线模板与两柱结构宿主。源码职责、固定依赖和 Study 执行入口从项目文档取得。
+[固定与反解起点](<运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [Euler 重新插值](<运行记录 Run Record/2026-12-13 Euler 重新插值/README.md>) · [终点监督低步数复测](<运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>) · [旧速度版低步数缓存与换时](<运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [缓存文献与实现审计](<调研 Search/文献调研 Literature Search/文献调研 Literature Search 低步数采样与缓存.md>)
+
+[250 步配对与 KID 快筛](<运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>)
+
+当前课题为 Flow Matching 逐步位置校准。先读[研究计划](<研究计划 Research Plan 研究流水线.md>)、[开发计划](<开发计划 Development Plan 研究流水线.md>)和[早期证据](<运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>)。下方保留 RPipe 宿主资料。
 
 | 任务 | 入口 |
 | --- | --- |

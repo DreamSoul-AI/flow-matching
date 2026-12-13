@@ -1,5 +1,5 @@
 """
-Clean End-to-End Full-Pipeline FID Benchmark of `predict-t` (q_phi(T | x)) on 675M SiT-XL/2 (ImageNet 256x256):
+Heun50 teacher-relative FID Benchmark of `predict-t` (q_phi(T | x)) on 675M SiT-XL/2 (ImageNet 256x256):
   From pure noise x0 -> clean image x1, STRICT EQUAL NFE = [8, 12, 20], N = 256 unseen-class images!
 
 Simple, focused baselines:
@@ -167,9 +167,9 @@ def main():
             prev_v, prev_h = v, h
         return x, {"back_t_rate": back_cnt / max(tot_cnt, 1), "mean_t_hat": traj}
 
-    results = {"n_test": len(y_test), "cfg_scale": cfg_scale, "benchmarks": {}}
+    results = {"reference": "SiT_Heun50_torchvision", "n_test": len(y_test), "cfg_scale": cfg_scale, "benchmarks": {}}
     for K in [8, 12, 20]:
-        print(f"\n=== End-to-End Full-Pipeline FID (N={len(y_test)}, 64 Unseen Classes) | NFE = {K} ===")
+        print(f"\n=== FID vs Heun50 (N={len(y_test)}, 64 Unseen Classes) | NFE = {K} ===")
         results["benchmarks"][str(K)] = {}
         methods = [
             ("Euler_Uniform", lambda: (sample_euler_grid(sit, x0_test, y_test, make_time_shift_grid(K, 1.0), cfg_scale), {})),
@@ -187,7 +187,7 @@ def main():
             fid = compute_fid_pytorch(feats, oracle_feats)
             en = compute_energy_distance(feats, oracle_feats)
             rec = {
-                "fid": round(fid, 2),
+                "fid_vs_heun50": round(fid, 2),
                 "energy": round(en, 5),
                 "latent_mse": round(mse, 5),
                 "back_t_rate": round(info.get("back_t_rate", 0.0), 4),
@@ -195,11 +195,11 @@ def main():
             }
             results["benchmarks"][str(K)][name] = rec
             extra = f" | back_t={rec['back_t_rate']*100:.1f}%" if "PredictT" in name else ""
-            print(f"  {name:26s} | FID={fid:6.2f} | Energy={en:.5f} | LatentMSE={mse:.5f}{extra}")
+            print(f"  {name:26s} | FID_vs_Heun50={fid:6.2f} | Energy={en:.5f} | LatentMSE={mse:.5f}{extra}")
             if K == 12 and name in ("Euler_Uniform", "AB2_TimeShift_s3", "PredictT_AB2_ClockFree", "PredictT_AB2_Shift3_Query"):
                 save_image_grid_256(imgs[:8], OUT_DIR / f"e2e_K12_{name}.png", nrow=4)
 
-    out_json = OUT_DIR / "predict_t_e2e_fid_results.json"
+    out_json = OUT_DIR / "predict_t_e2e_heun50_v2.json"
     out_json.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"\nEnd-to-end predict-t benchmark complete in {time.time()-t0:.1f}s! Saved {out_json}")
 

@@ -1,11 +1,22 @@
 # Non-Monotonic Flow Matching
 
-**Zero-Backprop Bayesian Non-Monotonic Random-$t$ Sampling for Flow Matching**, built from the [DreamSoul-AI/RPipe](https://github.com/DreamSoul-AI/RPipe) research pipeline template.
+[剩余调用预算和起点对照](<docs/运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [留一权重复核](<docs/运行记录 Run Record/2026-12-13 固定与反解起点/留一权重复核.md>)
+
+[双时间模型训练与指标](<docs/运行记录 Run Record/2026-12-13 双时间模型训练/README.md>)
+
+[六分布生成质量 MMD² 复评](<docs/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
+
+[六分布基准与算法说明](<docs/运行记录 Run Record/2026-12-13 多分布双时间基准/README.md>) · [Ring 单步回放](<docs/运行记录 Run Record/2026-12-13 多分布双时间基准/Ring.html>)
+
+[250 步配对与 KID 快筛](<docs/运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>)
+
+Can a predicted time for the extrapolated endpoint improve each Euler update at fixed model evaluations? Built on [RPipe](https://github.com/DreamSoul-AI/RPipe).
 
 ## Research Studies
 
-- [Synthetic 2D Zero-Backprop Bayesian & Time-Posterior Studies](studies/synthetic_2d_bayes/README.md): Single-chain non-monotonic random-$t$ Bayesian time policy, 6-feature ablation, exact Bayes time posterior $p^*(T \mid x)$, generic `TimeRefine` (9/9 sweep vs Euler/Heun/AB2), and blind unknown-noise restoration.
-- [SiT-XL/2 ImageNet 256×256 Studies](studies/sit_imagenet256/README.md): Pretrained `SiT-XL/2` (675M, downloaded via ModelScope into `.shared/models/modelscope/`) equal-NFE SOTA baseline suite (`NFE = 8, 12, 20`), Direct-FID Zero-Backprop calibration, static-vs-dynamic ablation, and generic time-posterior head $q_\phi(T \mid x)$ blind restoration.
+- [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [早期运行记录](<docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>)
+- [Synthetic 2D](studies/synthetic_2d_bayes/README.md) tests the link between inferred time and useful displacement. Terminal refinement serves as a control.
+- [SiT-XL/2](studies/sit_imagenet256/README.md) evaluates generation against real ImageNet 256 statistics. Historical 128/256-image comparisons use a Heun teacher and measure agreement with that teacher only.
 
 ---
 

@@ -1,0 +1,826 @@
+{
+  "models": {
+    "112100": {
+      "dataset": "ring",
+      "weights": ".tmp\\x1-low-v1\\field.pt",
+      "sha256": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": null,
+      "calibration": {
+        "chosen": "geometry_k64",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00021272975160219727,
+          "geometry_k24": 0.0001670642488247808,
+          "geometry_k64": 4.26264406171884e-05,
+          "direct_k8": 0.0006593088341407825,
+          "direct_k24": 0.0015346002091175032,
+          "direct_k64": 0.003736139183403528
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.7247653007507324,
+            "200": 1.5027648210525513,
+            "300": 1.332642674446106,
+            "400": 1.0691807270050049
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.6752358325336743
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.4982936211697508
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.02665136031706969
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.0023785145428205476
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.0028937451512353607
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.004679490567628414
+          }
+        }
+      }
+    },
+    "112101": {
+      "dataset": "ring",
+      "weights": ".tmp\\x1-low-v2\\field.pt",
+      "sha256": "aee8c6b78ee785514d664737aa96ff217028989d826ee64b28f98613d4634383",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": null,
+      "calibration": {
+        "chosen": "geometry_k64",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00021010327714150859,
+          "geometry_k24": 0.0001554946909733908,
+          "geometry_k64": 3.7659069147267454e-05,
+          "direct_k8": 0.0008402965379942163,
+          "direct_k24": 0.0014595346911839928,
+          "direct_k64": 0.003601697575094105
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.5614036321640015,
+            "200": 1.328596830368042,
+            "300": 1.1739497184753418,
+            "400": 0.9747790098190308
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.7909049173876284
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.530447711885267
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.02648891433876573
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.002138613021750189
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.0028102888297725447
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.005251713649719095
+          }
+        }
+      }
+    },
+    "112102": {
+      "dataset": "ring",
+      "weights": ".tmp\\x1-low-v3\\field.pt",
+      "sha256": "894b45202e24ae2d226caf21a15d529975bc676c7e1579397b9ac80dd80d5810",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": null,
+      "calibration": {
+        "chosen": "geometry_k64",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00022116362560302522,
+          "geometry_k24": 0.00016296507607529187,
+          "geometry_k64": 3.903817702364935e-05,
+          "direct_k8": 0.0004640710717742017,
+          "direct_k24": 0.001173561881714338,
+          "direct_k64": 0.0032518148840530847
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.598016619682312,
+            "200": 1.3584516048431396,
+            "300": 1.2060768604278564,
+            "400": 0.9806683659553528
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.7215164855735754
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.5447287143184019
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.039957006284336856
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.0014258275683543713
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.0016367505181235937
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.004146062371796804
+          }
+        }
+      }
+    },
+    "164310": {
+      "dataset": "two_rings",
+      "weights": ".tmp\\tprime-precision-164300\\two_rings-164310.pt",
+      "sha256": "29e51a11d9064692cb468460d467cd07384d6872433a10c6a91b016377531a8a",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": 1.7843899726867676,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00013408412147209673,
+          "geometry_k24": 0.0001519987060888868,
+          "geometry_k64": 0.0007394378863972415,
+          "direct_k8": 0.008428337491744237,
+          "direct_k24": 0.010625846302280547,
+          "direct_k64": 0.015700592520781112
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.9566086530685425,
+            "200": 1.8112313747406006,
+            "300": 1.7470545768737793,
+            "400": 1.7070417404174805
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.8415233504341195
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.2815935879484706
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.14980798615190438
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.13448407299664003
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.15248184601751713
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.18836640214573652
+          }
+        }
+      }
+    },
+    "164311": {
+      "dataset": "two_rings",
+      "weights": ".tmp\\tprime-precision-164300\\two_rings-164311.pt",
+      "sha256": "f35ebc251be2e898c0bd0998aa876fb4db6acc73e88d2ebf0560f1237abc2776",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": 1.7487841844558716,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00011055197357190954,
+          "geometry_k24": 0.00016362428723696698,
+          "geometry_k64": 0.0006358231652559658,
+          "direct_k8": 0.009288283825926967,
+          "direct_k24": 0.011362254456755254,
+          "direct_k64": 0.01754897365731654
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.714131474494934,
+            "200": 1.5886880159378052,
+            "300": 1.5319334268569946,
+            "400": 1.501481533050537
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.4344185682761648
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.2434259346943644
+          },
+          "0.5": {
+            "readout": "mean",
+            "strength": 0.75,
+            "validation_mse": 0.15453202483214404
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0.25,
+            "validation_mse": 0.1681712033273062
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 0.25,
+            "validation_mse": 0.22429924510260846
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.2973882092339408
+          }
+        }
+      }
+    },
+    "164320": {
+      "dataset": "ellipse",
+      "weights": ".tmp\\tprime-precision-164300\\ellipse-164320.pt",
+      "sha256": "c3ca1fa462eb12ca1a0176a08e9c5c36a8b5437c8b78a1006964c72529cd14ed",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": 1.143768548965454,
+      "calibration": {
+        "chosen": "geometry_k64",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00047817347638294826,
+          "geometry_k24": 4.3810772938572585e-05,
+          "geometry_k64": 6.9943961539110265e-06,
+          "direct_k8": 0.0005748777524156499,
+          "direct_k24": 0.0013302842023204084,
+          "direct_k64": 0.002961082168922215
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 0.6657640933990479,
+            "200": 0.5971033573150635,
+            "300": 0.5411126613616943,
+            "400": 0.5040990114212036
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.6884946454590084
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.815021174854207
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.12745372972009295
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.0203219198174068
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.02036600144456398
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0.5,
+            "validation_mse": 0.044022623437084386
+          }
+        }
+      }
+    },
+    "164321": {
+      "dataset": "ellipse",
+      "weights": ".tmp\\tprime-precision-164300\\ellipse-164321.pt",
+      "sha256": "1d3dbf12e45c762073a5264debee74c8bd1b9ad792296079f4b20697c4b17ce1",
+      "reference_gap": 0.0,
+      "teacher_endpoint_mse": 1.1658867597579956,
+      "calibration": {
+        "chosen": "geometry_k64",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.000692236701241754,
+          "geometry_k24": 6.484137996967444e-05,
+          "geometry_k64": 1.1129073859148067e-05,
+          "direct_k8": 0.0014031248562450882,
+          "direct_k24": 0.0030086924129232567,
+          "direct_k64": 0.0058273453473148195
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.018018364906311,
+            "200": 0.9233468174934387,
+            "300": 0.85185706615448,
+            "400": 0.8086690902709961
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.7202012914345157
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.7443167707993946
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.12155746197807656
+          },
+          "0.75": {
+            "readout": "mean",
+            "strength": 1,
+            "validation_mse": 0.024893472761111504
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.02999995845220696
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.058192602405848115
+          }
+        }
+      }
+    },
+    "164330": {
+      "dataset": "unequal_pair",
+      "weights": ".tmp\\tprime-precision-164300\\unequal_pair-164330.pt",
+      "sha256": "c14b12bd1772534ca7f9c14f982cf9468d431fd432e572c30e5d3b63464dfa8a",
+      "reference_gap": 1.622854314347544e-07,
+      "teacher_endpoint_mse": 0.8107445240020752,
+      "calibration": {
+        "chosen": "direct_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.003707917855739623,
+          "geometry_k24": 0.005174573888476895,
+          "geometry_k64": 0.008508127445207228,
+          "direct_k8": 0.0035404940585320364,
+          "direct_k24": 0.005899907703068934,
+          "direct_k64": 0.009462383407431984
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.5639843940734863,
+            "200": 1.4330483675003052,
+            "300": 1.2487927675247192,
+            "400": 1.0783461332321167
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 1.2710578930474135
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.5833134314437635
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.12436269375943432
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.07221311260586333
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.15527803269003093
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.27968671088334796
+          }
+        }
+      }
+    },
+    "164331": {
+      "dataset": "unequal_pair",
+      "weights": ".tmp\\tprime-precision-164300\\unequal_pair-164331.pt",
+      "sha256": "7497568e2ffa44098427e697616a797b7f492be2b20e9925a4783c17f3622d22",
+      "reference_gap": 1.622854314347544e-07,
+      "teacher_endpoint_mse": 0.8141665458679199,
+      "calibration": {
+        "chosen": "direct_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.003423176340430871,
+          "geometry_k24": 0.004397580765787527,
+          "geometry_k64": 0.0066466724314380755,
+          "direct_k8": 0.0030510873561242647,
+          "direct_k24": 0.004889758548902005,
+          "direct_k64": 0.007531550127346544
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.3003922700881958,
+            "200": 1.2036908864974976,
+            "300": 1.091727375984192,
+            "400": 0.9655595421791077
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 1.4301355019126925
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.6346326715203237
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.14868243906672285
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.07883023439909898
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.05426630785900133
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.08953893152818397
+          }
+        }
+      }
+    },
+    "164340": {
+      "dataset": "eight_modes",
+      "weights": ".tmp\\tprime-precision-164300\\eight_modes-164340.pt",
+      "sha256": "25186479076bc9c3fc4a929d8dcd0e4be38567933c34207ea4859ee57ae67e58",
+      "reference_gap": 8.539807214973191e-07,
+      "teacher_endpoint_mse": 1.8963664770126343,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.005073047605592507,
+          "geometry_k24": 0.00788547373689913,
+          "geometry_k64": 0.014267280132383174,
+          "direct_k8": 0.010993424846101926,
+          "direct_k24": 0.014623143618280642,
+          "direct_k64": 0.018930152063836716
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.5538957118988037,
+            "200": 1.4157317876815796,
+            "300": 1.3293237686157227,
+            "400": 1.2631312608718872
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 3.281943452441117
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 1.6403464142440907
+          },
+          "0.5": {
+            "readout": "mean",
+            "strength": 0.5,
+            "validation_mse": 0.1992828093714075
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.21537920725108087
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.2180795922745662
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.247323458399616
+          }
+        }
+      }
+    },
+    "164341": {
+      "dataset": "eight_modes",
+      "weights": ".tmp\\tprime-precision-164300\\eight_modes-164341.pt",
+      "sha256": "e3d69b68db930cb2d16fcdb345ee0376eeac10669e18779debdd2d9effc31da8",
+      "reference_gap": 8.539807214973191e-07,
+      "teacher_endpoint_mse": 1.9036457538604736,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.0069666621213698866,
+          "geometry_k24": 0.011183729627947551,
+          "geometry_k64": 0.019270943228652727,
+          "direct_k8": 0.012313560959039356,
+          "direct_k24": 0.01640939346837479,
+          "direct_k64": 0.02198068517853311
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.6608599424362183,
+            "200": 1.5117297172546387,
+            "300": 1.4341657161712646,
+            "400": 1.377254843711853
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 3.0768120282154783
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 1.289142386006436
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.2938924189993534
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.2663164702639429
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 0.75,
+            "validation_mse": 0.2825385297751308
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.3038938097509611
+          }
+        }
+      }
+    },
+    "164350": {
+      "dataset": "grid9",
+      "weights": ".tmp\\tprime-precision-164300\\grid9-164350.pt",
+      "sha256": "124c724ca8c15802014f5719de6263b51d8fa9afd0687e41a990cab6a18e9cc1",
+      "reference_gap": 3.541199784709978e-07,
+      "teacher_endpoint_mse": 1.5618153810501099,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.006730777502588568,
+          "geometry_k24": 0.012174857939748814,
+          "geometry_k64": 0.02049185126101432,
+          "direct_k8": 0.008524558438129987,
+          "direct_k24": 0.012799249750221724,
+          "direct_k64": 0.01796998331788537
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.36846923828125,
+            "200": 1.1861258745193481,
+            "300": 1.106839656829834,
+            "400": 1.0886679887771606
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.4773212705058003
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.2616210713241238
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.15551314051216175
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 0.5,
+            "validation_mse": 0.1678223570486919
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.25259117469267284
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 0.4922181381419278
+          }
+        }
+      }
+    },
+    "164351": {
+      "dataset": "grid9",
+      "weights": ".tmp\\tprime-precision-164300\\grid9-164351.pt",
+      "sha256": "9042a6146938fa0c7851ce7b7e1945c012a924581ceb26b6955968de41858af3",
+      "reference_gap": 3.541199784709978e-07,
+      "teacher_endpoint_mse": 1.538084626197815,
+      "calibration": {
+        "chosen": "geometry_k8",
+        "direct": "direct_k8",
+        "validation_mae": {
+          "geometry_k8": 0.00926373843206988,
+          "geometry_k24": 0.01713291022281976,
+          "geometry_k64": 0.02923974374743655,
+          "direct_k8": 0.012880360554871594,
+          "direct_k24": 0.01932264042780428,
+          "direct_k64": 0.026487389363881206
+        },
+        "mle_fit": {
+          "chosen": 400,
+          "validation_nll": {
+            "100": 1.763427495956421,
+            "200": 1.5891060829162598,
+            "300": 1.4963304996490479,
+            "400": 1.454537272453308
+          }
+        },
+        "mle_readout": {
+          "0.125": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 2.3600998320142303
+          },
+          "0.25": {
+            "readout": "median",
+            "strength": 0,
+            "validation_mse": 1.3018909376638808
+          },
+          "0.5": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.22223877073390985
+          },
+          "0.75": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.1578677575631458
+          },
+          "0.875": {
+            "readout": "median",
+            "strength": 1,
+            "validation_mse": 0.2063898131688737
+          },
+          "0.96875": {
+            "readout": "median",
+            "strength": 0.5,
+            "validation_mse": 0.30976035907677174
+          }
+        }
+      }
+    }
+  },
+  "fit": [
+    163100,
+    163101,
+    163102,
+    163103,
+    163104,
+    163105,
+    163106,
+    163107
+  ],
+  "validation": [
+    163108,
+    163109
+  ],
+  "test": [
+    164120,
+    164121,
+    164122,
+    164123,
+    164124,
+    164125,
+    164126,
+    164127
+  ],
+  "samples_per_seed": 384,
+  "times": [
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    0.875,
+    0.96875
+  ],
+  "reference_interval": [
+    0.05,
+    1.0
+  ],
+  "device": "cpu",
+  "threads": 2,
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "runtime_s": 16.953120499965735
+}

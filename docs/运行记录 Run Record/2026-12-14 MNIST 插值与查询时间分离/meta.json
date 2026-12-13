@@ -1,0 +1,8 @@
+{
+  "seconds": 4.217939199996181,
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "test_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+  "replay_count": 384,
+  "max_replay_delta": 0.0
+}

@@ -1,0 +1,312 @@
+{
+  "input_meta": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-14 T-prime \u9010\u6570\u636e\u9010\u6a21\u578b\u7cbe\u5ea6\\meta.json",
+  "fit": [
+    166100,
+    166101,
+    166102,
+    166103,
+    166104,
+    166105
+  ],
+  "validation": [
+    166106,
+    166107
+  ],
+  "test": [
+    166108,
+    166109,
+    166110,
+    166111
+  ],
+  "size": 192,
+  "label_bins": 64,
+  "reference_steps": 128,
+  "relative_radius": 0.02,
+  "with_current_state": true,
+  "models": {
+    "ring": {
+      "reference_max_gap": 2.773767297077259e-08,
+      "reference_rms_gap": 3.599736518558152e-09,
+      "models": {
+        "112100": {
+          "frozen_x1": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\ring-112100.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.8057904243469238,
+              3.1799402236938477
+            ],
+            "700": [
+              0.683965265750885,
+              2.611614227294922
+            ],
+            "1050": [
+              0.6339781284332275,
+              2.3322153091430664
+            ]
+          }
+        },
+        "112101": {
+          "frozen_x1": "aee8c6b78ee785514d664737aa96ff217028989d826ee64b28f98613d4634383",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\ring-112101.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.7521257400512695,
+              3.289485454559326
+            ],
+            "700": [
+              0.648970365524292,
+              2.6008613109588623
+            ],
+            "1050": [
+              0.5943294167518616,
+              2.3338050842285156
+            ]
+          }
+        },
+        "112102": {
+          "frozen_x1": "894b45202e24ae2d226caf21a15d529975bc676c7e1579397b9ac80dd80d5810",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\ring-112102.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.7385594248771667,
+              3.251596212387085
+            ],
+            "700": [
+              0.6357958316802979,
+              2.707970142364502
+            ],
+            "1050": [
+              0.5878997445106506,
+              2.3442020416259766
+            ]
+          }
+        }
+      }
+    },
+    "two_rings": {
+      "reference_max_gap": 1.104649321767454e-06,
+      "reference_rms_gap": 4.913209805647973e-08,
+      "models": {
+        "164310": {
+          "frozen_x1": "29e51a11d9064692cb468460d467cd07384d6872433a10c6a91b016377531a8a",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\two_rings-164310.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.23532716929912567,
+              3.4067087173461914
+            ],
+            "700": [
+              0.168585404753685,
+              2.9610867500305176
+            ],
+            "1050": [
+              0.1346772313117981,
+              2.689680576324463
+            ]
+          }
+        },
+        "164311": {
+          "frozen_x1": "f35ebc251be2e898c0bd0998aa876fb4db6acc73e88d2ebf0560f1237abc2776",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\two_rings-164311.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.2665909230709076,
+              3.4487946033477783
+            ],
+            "700": [
+              0.21340295672416687,
+              3.126999855041504
+            ],
+            "1050": [
+              0.1806306391954422,
+              2.812893867492676
+            ]
+          }
+        }
+      }
+    },
+    "ellipse": {
+      "reference_max_gap": 5.622289518545917e-10,
+      "reference_rms_gap": 1.4894694576477576e-10,
+      "models": {
+        "164320": {
+          "frozen_x1": "c3ca1fa462eb12ca1a0176a08e9c5c36a8b5437c8b78a1006964c72529cd14ed",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\ellipse-164320.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.2783353924751282,
+              3.7467074394226074
+            ],
+            "700": [
+              0.2786463797092438,
+              3.123131275177002
+            ],
+            "1050": [
+              0.22342075407505035,
+              2.8443124294281006
+            ]
+          }
+        },
+        "164321": {
+          "frozen_x1": "1d3dbf12e45c762073a5264debee74c8bd1b9ad792296079f4b20697c4b17ce1",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\ellipse-164321.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.2204946130514145,
+              3.9052538871765137
+            ],
+            "700": [
+              0.22992484271526337,
+              3.3352885246276855
+            ],
+            "1050": [
+              0.19345811009407043,
+              3.0936570167541504
+            ]
+          }
+        }
+      }
+    },
+    "unequal_pair": {
+      "reference_max_gap": 5.945811258795598e-08,
+      "reference_rms_gap": 7.037883063796067e-09,
+      "models": {
+        "164330": {
+          "frozen_x1": "c14b12bd1772534ca7f9c14f982cf9468d431fd432e572c30e5d3b63464dfa8a",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\unequal_pair-164330.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.4431246221065521,
+              3.751490354537964
+            ],
+            "700": [
+              0.3609805703163147,
+              3.0157763957977295
+            ],
+            "1050": [
+              0.2753138244152069,
+              2.550723075866699
+            ]
+          }
+        },
+        "164331": {
+          "frozen_x1": "7497568e2ffa44098427e697616a797b7f492be2b20e9925a4783c17f3622d22",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\unequal_pair-164331.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.3956761956214905,
+              3.763843536376953
+            ],
+            "700": [
+              0.33612534403800964,
+              3.061333179473877
+            ],
+            "1050": [
+              0.2773887515068054,
+              2.6518259048461914
+            ]
+          }
+        }
+      }
+    },
+    "eight_modes": {
+      "reference_max_gap": 2.506101289438716e-06,
+      "reference_rms_gap": 1.1986106578977385e-07,
+      "models": {
+        "164340": {
+          "frozen_x1": "25186479076bc9c3fc4a929d8dcd0e4be38567933c34207ea4859ee57ae67e58",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\eight_modes-164340.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.7213792204856873,
+              4.578898906707764
+            ],
+            "700": [
+              0.616626501083374,
+              4.074711322784424
+            ],
+            "1050": [
+              0.6079614162445068,
+              3.5680601596832275
+            ]
+          }
+        },
+        "164341": {
+          "frozen_x1": "e3d69b68db930cb2d16fcdb345ee0376eeac10669e18779debdd2d9effc31da8",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\eight_modes-164341.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.43826377391815186,
+              4.820188522338867
+            ],
+            "700": [
+              0.3427237272262573,
+              3.929732322692871
+            ],
+            "1050": [
+              0.30976465344429016,
+              3.2928946018218994
+            ]
+          }
+        }
+      }
+    },
+    "grid9": {
+      "reference_max_gap": 1.6888998614429297e-06,
+      "reference_rms_gap": 8.373274204309767e-08,
+      "models": {
+        "164350": {
+          "frozen_x1": "124c724ca8c15802014f5719de6263b51d8fa9afd0687e41a990cab6a18e9cc1",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\grid9-164350.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.39469119906425476,
+              5.016202926635742
+            ],
+            "700": [
+              0.3309966027736664,
+              4.280074119567871
+            ],
+            "1050": [
+              0.3276873528957367,
+              4.01429557800293
+            ]
+          }
+        },
+        "164351": {
+          "frozen_x1": "9042a6146938fa0c7851ce7b7e1945c012a924581ceb26b6955968de41858af3",
+          "head": ".tmp\\tprime-candidate-posterior-with-xt\\grid9-164351.pt",
+          "selected": 1050,
+          "validation_cross_entropy": {
+            "350": [
+              0.513278067111969,
+              5.1385650634765625
+            ],
+            "700": [
+              0.40703362226486206,
+              4.289996147155762
+            ],
+            "1050": [
+              0.35152074694633484,
+              4.088027477264404
+            ]
+          }
+        }
+      }
+    }
+  },
+  "seconds": 47.003170900046825
+}

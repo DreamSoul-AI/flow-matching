@@ -1,5 +1,11 @@
 # 研发文档导航
 
+[阶段研究记录](<研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [本轮运行记录索引](<运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>) · [本轮开发记录](<开发记录 Development Record/2026-12-14 终点时间校准实验实现.md>)
+
+[MNIST 反解起点时间网格](<运行记录 Run Record/2026-12-14 MNIST 反解起点时间网格/README.md>) · [MNIST 长步数稳定性](<运行记录 Run Record/2026-12-14 MNIST 长步数稳定性/README.md>)
+
+[MNIST 起点与预算](<运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [图像生成的噪声起点](<调研 Search/文献调研 Literature Search/文献调研 Literature Search 图像生成的噪声起点.md>)
+
 [固定与反解起点](<运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [Euler 重新插值](<运行记录 Run Record/2026-12-13 Euler 重新插值/README.md>) · [终点监督低步数复测](<运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>) · [旧速度版低步数缓存与换时](<运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [缓存文献与实现审计](<调研 Search/文献调研 Literature Search/文献调研 Literature Search 低步数采样与缓存.md>)
 
 [250 步配对与 KID 快筛](<运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>)
@@ -13,6 +19,7 @@
 | 使用指南 | [使用指南 Usage Guide 研究流水线.md](<使用指南 Usage Guide 研究流水线.md>) |
 | 开发记录 | [开发记录 Development Record](<开发记录 Development Record/>) |
 | 运行记录 | [运行记录 Run Record](<运行记录 Run Record/>) |
+| 研究记录 | [研究记录 Research Record](<研究记录 Research Record/>) |
 | 经验归档 | [CI按影响检查与证据复用（历史原文）](https://github.com/DreamSoul-AI/RPipe/blob/18809718388ed76f22ae40788ddd4dc74fb2bf80/docs/%E7%BB%8F%E9%AA%8C%20Learnings/workspace.md) |
 | 调研与证据 | [调研与证据](<调研 Search/README.md>) |
 | 设计与合同 | [设计与合同](<设计 Design/README.md>) |

@@ -1,22 +1,24 @@
 # Non-Monotonic Flow Matching
 
-[剩余调用预算和起点对照](<docs/运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [留一权重复核](<docs/运行记录 Run Record/2026-12-13 固定与反解起点/留一权重复核.md>)
+本课题研究 **如何校准 Flow Matching 模型给出的终点预测，再决定下一步怎么走**。模型按配对的 $X_1$ 训练，在固定的 $X_t,t$ 下输出一个学习到的点估计。平方损失下，理想模型学到的是条件均值。同一条件可能对应不同的训练终点，所以点估计可以系统性偏离某条固定起点的参考终点。
 
-[双时间模型训练与指标](<docs/运行记录 Run Record/2026-12-13 双时间模型训练/README.md>)
+## 研究概念
 
-[六分布生成质量 MMD² 复评](<docs/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
+- **终点时间 $T'$**。给定原始 $X_0$、当前 $X_t$ 和模型输出，检验能否把输出解释为参考路径中某个时刻的位置。在直线假设下，把相对 $X_0$ 的预测位移除以 $T'$，得到校正后的终点。校准按数据集和训练得到的模型分别拟合，每个样本独立估计。
+- **候选时间概率曲线**。同一个输出可能接近参考路径上的多个时间段。Oracle 在给定位置容差下，用路径在各候选区间中靠近该点的时长算概率。训练好的时间模型可以把一排候选 $T'$ 放进同一批计算，保留多峰，也可给出无匹配的概率。
+- **下一步落点与计算预算**。$T'$ 解释当前预测，下一步的插值时间决定实际状态和下一次模型查询。固定网格下，用终点预测从当前状态反解起点再插值，与 Euler 等价。生成质量按相同模型调用数和相同起点比较。
 
-[六分布基准与算法说明](<docs/运行记录 Run Record/2026-12-13 多分布双时间基准/README.md>) · [Ring 单步回放](<docs/运行记录 Run Record/2026-12-13 多分布双时间基准/Ring.html>)
+## 当前进展
 
-[250 步配对与 KID 快筛](<docs/运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>)
+| 已验证的问题 | 结果 |
+| --- | --- |
+| 能否估准参考 $T'$ | 六个二维数据集、13 个训练模型分别校准。八峰和九宫格的四个模型在加密校准后，九成需校正样本的绝对误差小于 0.008。见[逐模型精度](<docs/运行记录 Run Record/2026-12-14 T-prime 逐数据逐模型精度/README.md>)。 |
+| 能否保留多个候选时间 | 在 Oracle 离线验证中，单环 1,087 个真实多解输出有 1,036 个同时命中参考时间段，九宫格仍漏分支。见[候选概率曲线](<docs/运行记录 Run Record/2026-12-14 T-prime 当前状态概率曲线/README.md>)。 |
+| 能否改善完整生成 | 同样 32 次模型调用下，单环闭环校准相对 Euler 的三次重复实验为一胜两负。见[闭环生成](<docs/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/README.md>)。 |
 
-Can a predicted time for the extrapolated endpoint improve each Euler update at fixed model evaluations? Built on [RPipe](https://github.com/DreamSoul-AI/RPipe).
+[阶段研究记录](<docs/研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [运行记录导航](<docs/运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>)
 
-## Research Studies
-
-- [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [早期运行记录](<docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>)
-- [Synthetic 2D](studies/synthetic_2d_bayes/README.md) tests the link between inferred time and useful displacement. Terminal refinement serves as a control.
-- [SiT-XL/2](studies/sit_imagenet256/README.md) evaluates generation against real ImageNet 256 statistics. Historical 128/256-image comparisons use a Heun teacher and measure agreement with that teacher only.
+[二维实验入口](studies/synthetic_2d_bayes/README.md) · [SiT／ImageNet 试验](studies/sit_imagenet256/README.md) · [MNIST 时间与起点对照](<docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [早期六分布复评](<docs/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
 
 ---
 

@@ -1,0 +1,58 @@
+{
+  "weights": [
+    {
+      "seed": 112100,
+      "path": ".tmp\\x1-low-v1\\field.pt",
+      "sha256": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758"
+    },
+    {
+      "seed": 112101,
+      "path": ".tmp\\x1-low-v2\\field.pt",
+      "sha256": "aee8c6b78ee785514d664737aa96ff217028989d826ee64b28f98613d4634383"
+    },
+    {
+      "seed": 112102,
+      "path": ".tmp\\x1-low-v3\\field.pt",
+      "sha256": "894b45202e24ae2d226caf21a15d529975bc676c7e1579397b9ac80dd80d5810"
+    }
+  ],
+  "prior": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-13 \u7ec8\u70b9\u76d1\u7763\u4f4e\u6b65\u6570\u590d\u6d4b",
+  "sample_seeds": [
+    114100,
+    114101,
+    114102,
+    114103,
+    114104,
+    114105,
+    114106,
+    114107,
+    114108,
+    114109,
+    114110,
+    114111
+  ],
+  "n": 512,
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "threads": 2,
+  "steps": 32,
+  "snap_steps": [
+    2,
+    4,
+    8,
+    16,
+    24,
+    28,
+    31
+  ],
+  "time_range": [
+    0.05,
+    1.0
+  ],
+  "extended_max": 2.0,
+  "paired_tests": 12,
+  "seconds": 1.1413508000550792,
+  "euler_batches_per_weight": 32,
+  "teacher_batches_per_weight": 7
+}

@@ -1,0 +1,56 @@
+{
+  "lock": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-14 T-prime \u9010\u4e3b\u5e72\u6821\u51c6\\meta.json",
+  "weights": {
+    "learned_ring_1": {
+      "path": ".tmp\\x1-low-v1\\field.pt",
+      "sha256": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758"
+    },
+    "learned_ring_2": {
+      "path": ".tmp\\x1-low-v2\\field.pt",
+      "sha256": "aee8c6b78ee785514d664737aa96ff217028989d826ee64b28f98613d4634383"
+    },
+    "learned_ring_3": {
+      "path": ".tmp\\x1-low-v3\\field.pt",
+      "sha256": "894b45202e24ae2d226caf21a15d529975bc676c7e1579397b9ac80dd80d5810"
+    }
+  },
+  "seed_reference_offset": 10000,
+  "fit_seeds": [
+    163100,
+    163101,
+    163102,
+    163103,
+    163104,
+    163105,
+    163106,
+    163107
+  ],
+  "validation_seeds": [
+    163108,
+    163109
+  ],
+  "test_seeds": [
+    163120,
+    163121,
+    163122,
+    163123,
+    163124,
+    163125,
+    163126,
+    163127
+  ],
+  "samples_per_seed": 384,
+  "snapshots": [
+    4,
+    8,
+    16,
+    24,
+    28,
+    31
+  ],
+  "step_count": 32,
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "cpu_threads": 2,
+  "seconds": 4.854033999959938
+}

@@ -1,0 +1,6 @@
+{
+  "seconds": 3.294788599945605,
+  "torch": "2.11.0+cu130",
+  "threads": 2,
+  "protocol_sha256": "3bc8df11c40ccf2473952b4763007acac67e4642ec188cb3298f582c1375f538"
+}

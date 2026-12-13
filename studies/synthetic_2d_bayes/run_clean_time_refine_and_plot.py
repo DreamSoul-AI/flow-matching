@@ -35,7 +35,7 @@ from probe_exact_time_posterior_2d import (
 )
 from verify_x1_time_refine_2d import sample_8_gaussians
 
-OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior"
+OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior_x1"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

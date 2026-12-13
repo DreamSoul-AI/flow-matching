@@ -1,0 +1,9 @@
+{
+  "mode": "rollout",
+  "seconds": 19.77921139996033,
+  "sha256": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "dtype": "torch.float32",
+  "threads": 2
+}

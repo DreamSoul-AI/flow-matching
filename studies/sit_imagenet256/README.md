@@ -1,6 +1,16 @@
 # SiT-XL/2 (ImageNet 256×256) Flow Matching Studies
 
-Zero-dependency pure-PyTorch experiments on pretrained **NYU SiT-XL/2 (675M)** + **SD-VAE-ft-EMA** (downloaded via ModelScope into `.shared/models/modelscope/`).
+[250 步配对与 KID 快筛](<../../docs/运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>) · [Sampler](compare_progress.py) · [KID](quick_kid.py) · [Precision check](check_time_precision.py)
+
+## Real ImageNet 256 evaluation
+
+Run [sample_imagenet.py](sample_imagenet.py) and [evaluate_imagenet.py](evaluate_imagenet.py) in separate environments as described in the [run record](<../../docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>). Only a balanced 50,000-image run uses the 50k metric. Small runs are pipeline checks.
+
+## Historical teacher comparisons
+
+All FIDs below compare against SiT Heun outputs in torchvision features, including the restoration examples. The historical JSON field `fid` means `fid_vs_heun50`. These scores cannot be compared with real ImageNet FID. The calibrated AB2 grid is monotonic.
+
+Historical experiments on pretrained **NYU SiT-XL/2 (675M)** + **SD-VAE-ft-EMA** (downloaded via ModelScope into `.shared/models/modelscope/`).
 
 ## Scripts
 - `sit_models.py`: Exact `strict=True` PyTorch loader for `SiT-XL-2-256.pt` and `sd-vae-ft-ema` (no `timm`/`diffusers`/`numpy` required).
@@ -11,7 +21,7 @@ Zero-dependency pure-PyTorch experiments on pretrained **NYU SiT-XL/2 (675M)** +
 - `probe_latent_time_inference.py`: First-principles diagnostic probe of state–time mismatch along few-step ODE trajectories.
 - `run_sit_time_posterior.py`: Generic 2.35M supervised time-posterior head $q_\phi(T \mid x)$ for zero-shot unseen-class time inference (`MAE = 0.0076–0.038`), generation self-refinement, and blind unknown-noise restoration (`FID 347.28 → 35.41` matching known-$t$ oracle `35.33`).
 
-## Summary of Recorded Findings (`N = 128` Unseen Classes, `cfg = 2.0`, 50-Step Heun Oracle)
+## FID vs Heun50 (`N = 128` images from 64 classes, `cfg = 2.0`, 50-Step Heun Oracle)
 
 | Method | `NFE = 8` FID ↓ | `NFE = 12` FID ↓ | `NFE = 20` FID ↓ |
 | :--- | :---: | :---: | :---: |
@@ -27,7 +37,7 @@ Zero-dependency pure-PyTorch experiments on pretrained **NYU SiT-XL/2 (675M)** +
 
 - **Blind Unknown-Noise Restoration (6 NFE, 64 unseen classes)**: At unknown `t = 0.60`, `Blind_qPhi` infers `0.594` automatically and restores `FID 347.28 → 35.41` (matching `Known_t_Oracle = 35.33` vs `Fixed(0.70) = 78.78`).
 
-## End-to-End predict-t Full-Pipeline FID (N=256, 64 unseen classes, cfg=2.0)
+## End-to-end predict-t FID vs Heun50 (N=256, 64 unseen classes, cfg=2.0)
 
 | Method | NFE=8 | NFE=12 | NFE=20 |
 | :--- | :---: | :---: | :---: |
@@ -38,5 +48,4 @@ Zero-dependency pure-PyTorch experiments on pretrained **NYU SiT-XL/2 (675M)** +
 | PredictT_AB2_ClockFree | 52.10 | 42.17 | 31.65 |
 | PredictT_AB2_Shift3_Query | 34.20 | 26.78 | 24.70 |
 
-Results JSON: predict_t_e2e_fid_results.json. Script: run_predict_t_e2e_fid.py (needs q_phi checkpoint from run_sit_time_posterior.py).
-
+[Historical JSON](predict_t_e2e_fid_results.json) retains the old field names. [New teacher runs](run_predict_t_e2e_fid.py) write `predict_t_e2e_heun50_v2.json` with `fid_vs_heun50`.

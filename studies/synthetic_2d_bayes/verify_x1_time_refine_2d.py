@@ -32,7 +32,7 @@ from probe_exact_time_posterior_2d import (
     train_fm_and_time_head,
 )
 
-OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior"
+OUT_DIR = REPO_ROOT / ".tmp/synthetic_2d_time_posterior_x1"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

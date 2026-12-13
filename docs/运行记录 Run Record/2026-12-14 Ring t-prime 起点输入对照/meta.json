@@ -1,0 +1,70 @@
+{
+  "weights": [
+    {
+      "model": 112100,
+      "path": ".tmp\\x1-low-v1\\field.pt",
+      "sha256": "6ea691f854f01b191f0c9b3f365745831a2e1969ce4eec616bd3afb868fa6758"
+    },
+    {
+      "model": 112101,
+      "path": ".tmp\\x1-low-v2\\field.pt",
+      "sha256": "aee8c6b78ee785514d664737aa96ff217028989d826ee64b28f98613d4634383"
+    },
+    {
+      "model": 112102,
+      "path": ".tmp\\x1-low-v3\\field.pt",
+      "sha256": "894b45202e24ae2d226caf21a15d529975bc676c7e1579397b9ac80dd80d5810"
+    }
+  ],
+  "fit_seeds": [
+    113100,
+    113101,
+    113102
+  ],
+  "selection_seed": 113103,
+  "final_calibration_seeds": [
+    113100,
+    113101,
+    113102,
+    113103
+  ],
+  "test_seeds": [
+    114100,
+    114101,
+    114102,
+    114103,
+    114104,
+    114105,
+    114106,
+    114107,
+    114108,
+    114109,
+    114110,
+    114111
+  ],
+  "points_per_seed": 512,
+  "device": "cpu",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "threads": 2,
+  "euler_calls_per_trajectory": 32,
+  "extra_backbone_calls": 0,
+  "snapshots": [
+    2,
+    4,
+    8,
+    16,
+    24,
+    28,
+    31
+  ],
+  "min_time": 0.05,
+  "neighbor_candidates": [
+    8,
+    32,
+    128,
+    512
+  ],
+  "prior_oracle": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-14 Ring t-prime Oracle\\meta.json",
+  "seconds": 1.893645300064236
+}

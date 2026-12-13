@@ -1,0 +1,32 @@
+{
+  "32": [
+    [
+      "calibrated_euler",
+      0.5
+    ],
+    [
+      "adaptive",
+      0.0
+    ]
+  ],
+  "64": [
+    [
+      "calibrated_euler",
+      0.25
+    ],
+    [
+      "adaptive",
+      0.0
+    ]
+  ],
+  "128": [
+    [
+      "calibrated_euler",
+      0.25
+    ],
+    [
+      "adaptive",
+      0.0
+    ]
+  ]
+}

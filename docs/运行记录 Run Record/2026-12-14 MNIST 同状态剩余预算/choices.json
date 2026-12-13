@@ -1,0 +1,62 @@
+[
+  {
+    "anchor": 0.25,
+    "budget": 1,
+    "shared": 0.25,
+    "shared_bounded": 0.25,
+    "by_budget": 0.25,
+    "bounded": 0.25,
+    "ab2_selected": 0.125,
+    "calibrated_euler": 3.0
+  },
+  {
+    "anchor": 0.25,
+    "budget": 3,
+    "shared": 0.25,
+    "shared_bounded": 0.25,
+    "by_budget": 0.25,
+    "bounded": 0.25,
+    "ab2_selected": 0.6,
+    "calibrated_euler": 3.0
+  },
+  {
+    "anchor": 0.5,
+    "budget": 1,
+    "shared": 0.375,
+    "shared_bounded": 0.375,
+    "by_budget": 0.375,
+    "bounded": 0.375,
+    "ab2_selected": 0.6,
+    "calibrated_euler": 3.0
+  },
+  {
+    "anchor": 0.5,
+    "budget": 3,
+    "shared": 0.375,
+    "shared_bounded": 0.375,
+    "by_budget": 0.25,
+    "bounded": 0.25,
+    "ab2_selected": 0.6,
+    "calibrated_euler": 2.0
+  },
+  {
+    "anchor": 0.75,
+    "budget": 1,
+    "shared": 0.5,
+    "shared_bounded": 0.5,
+    "by_budget": 0.6,
+    "bounded": 0.6,
+    "ab2_selected": 0.6,
+    "calibrated_euler": 2.0
+  },
+  {
+    "anchor": 0.75,
+    "budget": 3,
+    "shared": 0.5,
+    "shared_bounded": 0.5,
+    "by_budget": 0.375,
+    "bounded": 0.375,
+    "ab2_selected": 0.375,
+    "calibrated_euler": 1.5
+  }
+]

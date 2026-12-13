@@ -1,0 +1,6 @@
+{
+  "calibration": null,
+  "test": 46.304706100025214,
+  "torch": "2.11.0+cu130",
+  "threads": 2
+}

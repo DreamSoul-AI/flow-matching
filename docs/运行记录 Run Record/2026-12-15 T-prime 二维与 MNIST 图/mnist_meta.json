@@ -1,0 +1,17 @@
+{
+  "weights": ".tmp\\mnist-origin-v1",
+  "prior": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-14 MNIST \u8d77\u70b9\u4e0e\u9884\u7b97",
+  "test_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+  "image_seed": 168200,
+  "noise_seed": 168201,
+  "example_test_id": 3474,
+  "queries": [
+    0.125,
+    0.25,
+    0.5,
+    0.75,
+    0.875,
+    0.96875
+  ],
+  "relative_radius": 0.02
+}

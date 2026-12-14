@@ -1,0 +1,23 @@
+{
+  "weights": ".tmp\\mnist-origin-v1",
+  "prior": "docs\\\u8fd0\u884c\u8bb0\u5f55 Run Record\\2026-12-14 MNIST \u8d77\u70b9\u4e0e\u9884\u7b97",
+  "clocks": ".tmp\\mnist-predict-mix-time-169000",
+  "dataset_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+  "clock_sha256": {
+    "169100": "87ca0015a6d77559634daf48fc1ed6179ebeb66ffca27eb2963dc1be7f6effe0",
+    "169101": "d348462bcbeae9629ab451dd599dd847d5f7e1b29e4c66c8f30b65b8605f3567",
+    "169102": "f93d10762b57947cc439f240506f1be622e6457de202d5eac3caa36bc7031c6f"
+  },
+  "size": 512,
+  "query_steps": [
+    8,
+    16,
+    28
+  ],
+  "euler_calls": 32,
+  "origin_seed": 169200,
+  "paired_image_seed": 168200,
+  "paired_noise_seed": 168201,
+  "example_image_id": 3474,
+  "threads": 2
+}

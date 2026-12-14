@@ -1,0 +1,41 @@
+{
+  "layers": [
+    6,
+    10
+  ],
+  "layer_index": "zero-based",
+  "pooled_dimensions": 48,
+  "seed": 169340,
+  "queries": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "horizons": [
+    4,
+    6
+  ],
+  "clip_ratio_sets": [
+    0.5,
+    0.99
+  ],
+  "starts": [
+    2048,
+    5120,
+    5632
+  ],
+  "unique_images": [
+    192,
+    48,
+    96
+  ],
+  "device": "CPU cached features",
+  "checkpoint": "b68278f2e16a2842bbc17e7d38bc08d22475e1d748bb2e672a9b7e8aff5b4772",
+  "model_code_sha256": null,
+  "seconds": 0.04040319996420294,
+  "preview": ".tmp\\jit-imagenet-preview-169300",
+  "states": ".tmp\\jit-imagenet-time-conditions-169300\\replayed_states.npz",
+  "reference": ".shared\\data\\ImageNet\\ADM\\VIRTUAL_imagenet256_labeled.npz",
+  "feature_cache": ".tmp\\jit-hidden-time-169340\\hidden_features.npz",
+  "existing_time_scores": ".tmp\\jit-imagenet-conditional-169330\\conditional_generated_trace.csv"
+}

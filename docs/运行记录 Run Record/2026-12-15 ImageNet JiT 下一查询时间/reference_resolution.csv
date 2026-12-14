@@ -1,0 +1,4 @@
+t,calibration_best,calibration_best_half_reference,n,oracle_agreement,reference_gap
+0.25,1.0,1.0,6,5,1.2350182844113229
+0.5,1.0,1.0,6,6,0.8668752997856299
+0.75,2.0,2.0,6,5,0.6742913923938701

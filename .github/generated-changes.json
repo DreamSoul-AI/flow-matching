@@ -1,0 +1,32 @@
+{
+  "limits": {
+    "file_bytes": 2097152,
+    "batch_bytes": 3145728,
+    "paths": 40,
+    "added_lines": 100000
+  },
+  "generated": [
+    ".shared/*",
+    "output/*",
+    "studies/*/runs/*",
+    ".cache/*",
+    "docs/运行记录 Run Record/*/paths.csv",
+    "docs/运行记录 Run Record/*/*_paths.csv",
+    "docs/运行记录 Run Record/*/trajectory.csv",
+    "docs/运行记录 Run Record/*/example_curves.csv",
+    "docs/运行记录 Run Record/*/landing.csv",
+    "docs/运行记录 Run Record/*/oracle-v2/exact.csv",
+    "docs/运行记录 Run Record/*/diagnostic.npz"
+  ],
+  "managed": [
+    "docs/运行记录 Run Record/2026-12-14 MNIST 插值与查询时间分离/scores.csv",
+    "docs/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/by_seed.csv"
+  ],
+  "sample_tables": [
+    "docs/运行记录 Run Record/*/paired.csv",
+    "docs/运行记录 Run Record/*/scores.csv",
+    "docs/运行记录 Run Record/*/calibration.csv",
+    "docs/运行记录 Run Record/*/test.csv",
+    "docs/运行记录 Run Record/*/by_seed.csv"
+  ]
+}

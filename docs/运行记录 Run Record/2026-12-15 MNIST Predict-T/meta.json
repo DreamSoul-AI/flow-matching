@@ -1,0 +1,124 @@
+{
+  "train_sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
+  "test_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "split_seed": 169000,
+  "training_draw_seed": 169005,
+  "fit_seed": 169001,
+  "validation_seed": 169002,
+  "test_seed": 169003,
+  "half_seed": 169004,
+  "fit_count": 65536,
+  "valid_count": 4096,
+  "test_count": 10000,
+  "half_count": 4096,
+  "batch": 256,
+  "steps": 900,
+  "threads": 2,
+  "seconds": 5.098541299928911,
+  "validation": {
+    "state_only-169100": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.015398870222270489
+        },
+        {
+          "step": 600,
+          "mae": 0.01365688443183899
+        },
+        {
+          "step": 900,
+          "mae": 0.013253245502710342
+        }
+      ]
+    },
+    "with_x0-169100": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.009198587387800217
+        },
+        {
+          "step": 600,
+          "mae": 0.007583655882626772
+        },
+        {
+          "step": 900,
+          "mae": 0.00637773284688592
+        }
+      ]
+    },
+    "state_only-169101": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.015281323343515396
+        },
+        {
+          "step": 600,
+          "mae": 0.013934904709458351
+        },
+        {
+          "step": 900,
+          "mae": 0.013327531516551971
+        }
+      ]
+    },
+    "with_x0-169101": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.00957550574094057
+        },
+        {
+          "step": 600,
+          "mae": 0.007232016883790493
+        },
+        {
+          "step": 900,
+          "mae": 0.0063211447559297085
+        }
+      ]
+    },
+    "state_only-169102": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.014903241768479347
+        },
+        {
+          "step": 600,
+          "mae": 0.013458359986543655
+        },
+        {
+          "step": 900,
+          "mae": 0.012947943061590195
+        }
+      ]
+    },
+    "with_x0-169102": {
+      "selected_step": 900,
+      "validation": [
+        {
+          "step": 300,
+          "mae": 0.010415054857730865
+        },
+        {
+          "step": 600,
+          "mae": 0.006961655803024769
+        },
+        {
+          "step": 900,
+          "mae": 0.006173786707222462
+        }
+      ]
+    }
+  }
+}

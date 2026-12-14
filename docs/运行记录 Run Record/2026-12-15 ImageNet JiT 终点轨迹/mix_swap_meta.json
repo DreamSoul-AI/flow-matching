@@ -1,0 +1,21 @@
+{
+  "preview": ".tmp\\jit-imagenet-preview-169300",
+  "state_cache": ".tmp\\jit-imagenet-time-conditions-169300\\replayed_states.npz",
+  "clock_weights": ".tmp\\jit-imagenet-conditional-169330",
+  "queries": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    0.96875
+  ],
+  "mixes": [
+    0.5,
+    0.75,
+    0.95
+  ],
+  "generated_anchor": "last JiT endpoint prediction before Euler update",
+  "weight_sha256": "b68278f2e16a2842bbc17e7d38bc08d22475e1d748bb2e672a9b7e8aff5b4772",
+  "device": "CPU",
+  "threads": 2
+}

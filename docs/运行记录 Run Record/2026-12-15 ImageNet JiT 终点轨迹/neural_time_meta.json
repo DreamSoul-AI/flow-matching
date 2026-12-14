@@ -1,0 +1,27 @@
+{
+  "reference": ".shared\\data\\ImageNet\\ADM\\VIRTUAL_imagenet256_labeled.npz",
+  "image_start": 2048,
+  "partitions": [
+    3072,
+    512,
+    512
+  ],
+  "noise_seed": 169312,
+  "seeds": [
+    169320,
+    169321,
+    169322
+  ],
+  "size": [
+    48,
+    48
+  ],
+  "updates": 1500,
+  "batch": 256,
+  "weights_frozen": "b68278f2e16a2842bbc17e7d38bc08d22475e1d748bb2e672a9b7e8aff5b4772",
+  "preview": ".tmp\\jit-imagenet-preview-169300",
+  "torch": "2.11.0+cu130",
+  "numpy": "2.3.5",
+  "chart_seed": 169320,
+  "chart_method": "direct"
+}

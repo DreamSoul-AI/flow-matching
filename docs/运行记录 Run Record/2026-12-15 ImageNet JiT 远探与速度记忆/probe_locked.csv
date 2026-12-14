@@ -1,0 +1,5 @@
+family,locked,reference_64_choice,n,locked_delta,oracle_delta,locked_better,oracle_better
+near,near_plain,near_plain,12,55.41643333531102,52.75396234722444,0,0
+all_far,far_0.40_restore_ema_0.25,far_0.40_restore_ema_0.25,12,135.1831009921715,123.96475746851733,0,0
+far_memory,far_0.40_restore_ema_0.25,far_0.40_restore_ema_0.25,12,135.1831009921715,128.6064960322465,0,0
+all,uniform,uniform,12,0.0,0.0,0,0

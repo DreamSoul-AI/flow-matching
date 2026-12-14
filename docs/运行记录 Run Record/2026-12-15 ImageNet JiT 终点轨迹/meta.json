@@ -1,0 +1,77 @@
+{
+  "model": "JiT-B/16",
+  "revision": "55bc0293ad8e4de5b94f9728e8d3663814c10bb7",
+  "weight_sha256": "b68278f2e16a2842bbc17e7d38bc08d22475e1d748bb2e672a9b7e8aff5b4772",
+  "model_code_sha256": "e11bb54f28ffa7fb76f2c4e4da9ac292b3ab42ab6bfd459d82a1e42493e22f2f",
+  "cfg_nfe": {
+    "1": 32,
+    "3": 60
+  },
+  "queries": [
+    0.0,
+    0.03125,
+    0.0625,
+    0.09375,
+    0.125,
+    0.15625,
+    0.1875,
+    0.21875,
+    0.25,
+    0.28125,
+    0.3125,
+    0.34375,
+    0.375,
+    0.40625,
+    0.4375,
+    0.46875,
+    0.5,
+    0.53125,
+    0.5625,
+    0.59375,
+    0.625,
+    0.65625,
+    0.6875,
+    0.71875,
+    0.75,
+    0.78125,
+    0.8125,
+    0.84375,
+    0.875,
+    0.90625,
+    0.9375,
+    0.96875
+  ],
+  "seed": 169300,
+  "classes": [
+    [
+      207,
+      "Golden retriever"
+    ],
+    [
+      281,
+      "Tabby cat"
+    ],
+    [
+      340,
+      "Zebra"
+    ],
+    [
+      130,
+      "Flamingo"
+    ],
+    [
+      933,
+      "Cheeseburger"
+    ],
+    [
+      970,
+      "Alpine landscape"
+    ]
+  ],
+  "torch": "2.11.0+cu130",
+  "device": "NVIDIA GeForce RTX 5090 D v2",
+  "arithmetic": "bf16 autocast, fp32 integration",
+  "time_denominator_floor": 0.05,
+  "guidance_active": "0.1 < t < 1",
+  "seconds": 27.30924099998083
+}

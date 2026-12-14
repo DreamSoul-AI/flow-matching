@@ -1,6 +1,8 @@
 # Non-Monotonic Flow Matching
 
-本课题研究 **如何校准 Flow Matching 模型给出的终点预测，再决定下一步怎么走**。模型按配对的 $X_1$ 训练，在固定的 $X_t,t$ 下输出一个学习到的点估计。平方损失下，理想模型学到的是条件均值。同一条件可能对应不同的训练终点，所以点估计可以系统性偏离某条固定起点的参考终点。
+本课题研究 **在固定调用预算下，能否学会以非单调的顺序查询 Flow Matching 模型**。模型直接预测配对的 $X_1$。我们分开考察模型给出的当前终点预测、下一次查询的时间与位置，以及探查结果怎样进入后续更新。
+
+本轮已收尾。单一 $T'$ 校准和从初始噪声直接远探，在已测 ImageNet JiT 条件下均未支持继续推进。以后从真实中间状态检验查询顺序本身的价值。 [阶段结论与接续条件](<docs/研究记录 Research Record/2026-12-15 非单调查询阶段收尾.md>)
 
 ## 研究概念
 
@@ -14,9 +16,10 @@
 | --- | --- |
 | 能否估准参考 $T'$ | 六个二维数据集、13 个训练模型分别校准。八峰和九宫格的四个模型在加密校准后，九成需校正样本的绝对误差小于 0.008。见[逐模型精度](<docs/运行记录 Run Record/2026-12-14 T-prime 逐数据逐模型精度/README.md>)。 |
 | 能否保留多个候选时间 | 在 Oracle 离线验证中，单环 1,087 个真实多解输出有 1,036 个同时命中参考时间段，九宫格仍漏分支。见[候选概率曲线](<docs/运行记录 Run Record/2026-12-14 T-prime 当前状态概率曲线/README.md>)。 |
-| 能否改善完整生成 | 同样 32 次模型调用下，单环闭环校准相对 Euler 的三次重复实验为一胜两负。见[闭环生成](<docs/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/README.md>)。 |
+| 单标量校准能否改善完整生成 | 单环同预算闭环一胜两负。JiT 的首步模糊预测已经能读到接近 0.99，加状态条件后现象仍在。见[单环闭环](<docs/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/README.md>)和[JiT 读数](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 终点轨迹/README.md>)。 |
+| 回退或远探是否抵得过一次正常查询 | JiT 的单次回退在相同后续网格和调用数下均值更差。从初始噪声直接远探再回 0.1，带回速度的做法也未在 12 条留出轨迹中赢过原 Euler。见[原网格回退](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 原网格回退/README.md>)与[远探和速度 EMA](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 远探与速度记忆/README.md>)。 |
 
-[阶段研究记录](<docs/研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [运行记录导航](<docs/运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>)
+[终点校准历史记录](<docs/研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [运行记录导航](<docs/运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>)
 
 [二维实验入口](studies/synthetic_2d_bayes/README.md) · [SiT／ImageNet 试验](studies/sit_imagenet256/README.md) · [MNIST 时间与起点对照](<docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [早期六分布复评](<docs/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
 

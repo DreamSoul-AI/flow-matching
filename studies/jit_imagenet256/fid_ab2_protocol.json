@@ -1,0 +1,17 @@
+{
+  "model": {
+    "directory": ".tmp/jit-imagenet-pretrained-55bc029",
+    "jit-b-16.safetensors": "b68278f2e16a2842bbc17e7d38bc08d22475e1d748bb2e672a9b7e8aff5b4772",
+    "jit_transformer_2d.py": "e11bb54f28ffa7fb76f2c4e4da9ac292b3ab42ab6bfd459d82a1e42493e22f2f",
+    "config.json": "55b1ac383214644a910f6a66587b8b386ae29139c78a66cb407f4e65a90b0f12"
+  },
+  "grid_file": "docs/运行记录 Run Record/2026-12-16 ImageNet JiT 单调基线准入/locked-plans.json",
+  "grid_sha256": "7ee3f79a65747f5d7ce0bd496f4aafbde5f31fa327b9325b75f19329d83e1b3e",
+  "cpu_fixture": ".shared/artifacts/2026-12-16-jit-cache-ab2-composition/seed-169910.npz",
+  "arms": ["ab2_density", "taylor_ab2_measured_history"],
+  "cfg": 3,
+  "classes": 1000,
+  "first_noise_seed": 451000000,
+  "batch": 6,
+  "samples_per_class": {"5k": 5, "50k": 50}
+}

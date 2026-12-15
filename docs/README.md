@@ -1,5 +1,7 @@
 # 研发文档导航
 
+[JiT 同查询预算的缓存消融与阶段收尾](<研究记录 Research Record/2026-12-16 JiT 同查询预算的缓存消融.md>) · [JiT ImageNet FID 5K 对照](<运行记录 Run Record/2026-12-16 ImageNet JiT FID 准入.md>)
+
 [非单调查询阶段收尾](<研究记录 Research Record/2026-12-15 非单调查询阶段收尾.md>) · [终点校准阶段研究记录](<研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [运行记录索引](<运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>) · [终点校准开发记录](<开发记录 Development Record/2026-12-14 终点时间校准实验实现.md>)
 
 [MNIST 反解起点时间网格](<运行记录 Run Record/2026-12-14 MNIST 反解起点时间网格/README.md>) · [MNIST 长步数稳定性](<运行记录 Run Record/2026-12-14 MNIST 长步数稳定性/README.md>)

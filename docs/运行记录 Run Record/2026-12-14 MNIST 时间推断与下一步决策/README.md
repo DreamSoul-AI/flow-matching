@@ -1,6 +1,6 @@
 # MNIST 时间推断与下一步决策
 
-2026-12-14 · [研究计划](<../../研究计划 Research Plan 研究流水线.md>) · [运行脚本](../../../studies/mnist_origin/time_branches.py)
+2026-12-14 · [研究计划](<../../研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) · [运行脚本](../../../studies/mnist_origin/time_branches.py)
 
 两支共用三份冻结的终点预测模型。每步按实际状态时间 t 反解起点，再按 s 重新插值。给网络的查询时间 q 只作用于本次终点预测。分支之间共享同一状态、同一初始噪声及后续更新规则。
 

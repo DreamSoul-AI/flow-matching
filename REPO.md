@@ -13,8 +13,8 @@
 - [项目首页](README.md) 维护用途、安装和使用方式。
 
 - [研发文档导航](docs/README.md) 定位现行设计、计划与历史记录。
-- 本课题的积分基线在每步用当前状态和模型的终点预测换算速度，以同一时间网格核对反解重插值和 Euler 数值等价。研究中的候选时间 T′ 描述当前预测点与参考路径的位置关系，和实际下一次查询时间分别记录。逐模型校准与完整生成采用独立验收，见[研究计划](<docs/研究计划 Research Plan 研究流水线.md>)。
-- 收到跨对话巡检时，先向用户点明巡检来源，复述对方要解决的问题、与当前目标的关系及准备如何处理，再执行或回报。以用户最新指示为准。见[研究计划](<docs/研究计划 Research Plan 研究流水线.md>)与[巡检目标和复述示例](<docs/经验 Learnings/nonmonotonic-flow-matching-巡检目标与执行前复述.md>)。
+- 本课题的积分基线在每步用当前状态和模型的终点预测换算速度，以同一时间网格核对反解重插值和 Euler 数值等价。研究中的候选时间 T′ 描述当前预测点与参考路径的位置关系，和实际下一次查询时间分别记录。逐模型校准与完整生成采用独立验收，见[研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)。
+- 收到跨对话巡检时，先向用户点明巡检来源，复述对方要解决的问题、与当前目标的关系及准备如何处理，再执行或回报。以用户最新指示为准。见[研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)与[巡检目标和复述示例](<docs/经验 Learnings/nonmonotonic-flow-matching-巡检目标与执行前复述.md>)。
 
 
 
@@ -57,7 +57,7 @@
 
 - 经验按主题记录问题、做法、适用条件与证据，沿用项目现有入口。新项目可按需使用 `docs/经验 Learnings/`。
 
-- 新增双语调研文档采用“通用调研 General Search”和“文献调研 Literature Search”。需要集中维护正文、大纲和索引时，按课题组织到现有入口或 `docs/调研 Search/`。既有文件按项目约定维护。
+- 调研按职责分别维护在 `docs/通用调研 General Search/` 与 `docs/文献调研 Literature Search/`；同一课题的正文、大纲与来源索引就近组织。两类设计各保留 `docs/` 根部现有单篇正文，开发计划与研究计划各在同名职责目录，日期开发、运行和研究记录保留原目录。单份缺陷记录与使用指南沿用现有文件，由 [研发文档导航](docs/README.md) 直接关联。
 
 
 
@@ -82,3 +82,5 @@
 - 单项更新：[Workspace ea16de5](https://github.com/DreamSoul-AI/workspace/tree/ea16de5eda676aadaeefc1897ce0b83c062de2b6)。采用常规问题直接处理、结合目标和进度主动建议下一步；Knowledge 能力更新沿 [Workspace 教程](https://github.com/DreamSoul-AI/workspace/blob/main/资料/教程和工具/使用教程.md#workspace-与-knowledge-更新) 默认接入，保留通用与个人来源、项目专有约定和原整版基线。
 - 单项更新：[Workspace f020aa5](https://github.com/DreamSoul-AI/workspace/tree/f020aa5b6965766f7308fa31b0836e478c9da914)。采用加粗只包文字、所有标点放在外面的统一写法，移除未采用的本机配置默认目录及专门忽略项；配置位置和相应保护沿用项目约定，保留其他规则及原整版基线。
 - 单项更新：[Workspace a9da11e](https://github.com/DreamSoul-AI/workspace/tree/a9da11e30412aa3ec52a88cf76150da129b5063b)。文档按用途和目标读者组织正文，补齐独立阅读所需的背景与依据；保留原整版采用基线及项目约定。
+
+- 单项更新：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d)。采用按文档职责归位与目录调整核验条款，本轮仅整理现有文档、入口和引用，保留原整版基线、项目专有规则、任务与验收条件。

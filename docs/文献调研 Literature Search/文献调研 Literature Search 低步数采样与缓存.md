@@ -1,6 +1,6 @@
 # 低步数采样与缓存的比较依据
 
-2026-12-13 · [实验结果](<../../运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [研究计划](<../../研究计划 Research Plan 研究流水线.md>)
+2026-12-13 · [实验结果](<../运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [研究计划](<../研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)
 
 本轮围绕两个点名方法核对论文方法部分、作者仓库和具体推理逻辑。只审查所列模型，未穷尽缓存论文或复现作者的视频生成实验。
 
@@ -12,6 +12,6 @@
 
 ## 仓库旧基线审计
 
-[旧二维脚本](../../../studies/synthetic_2d_bayes/run_zero_backprop_bayesian_calib.py#L174)的 EasyCache 名称下使用缓存速度之间的相对变化，TeaCache 名称下使用位置变化加时间间隔。两者均复用旧速度。旧结果只能作为自定义启发式对照。[SiT 脚本](../../../studies/sit_imagenet256/benchmark_sit_bayes.py#L194)的时间嵌入差也缺少第一块输入调制及残差复用。历史记录保留原标签，不能从这些数值推断论文方法优劣。
+[旧二维脚本](../../studies/synthetic_2d_bayes/run_zero_backprop_bayesian_calib.py#L174)的 EasyCache 名称下使用缓存速度之间的相对变化，TeaCache 名称下使用位置变化加时间间隔。两者均复用旧速度。旧结果只能作为自定义启发式对照。[SiT 脚本](../../studies/sit_imagenet256/benchmark_sit_bayes.py#L194)的时间嵌入差也缺少第一块输入调制及残差复用。历史记录保留原标签，不能从这些数值推断论文方法优劣。
 
-[本轮二维适配](../../../studies/synthetic_2d_bayes/low_nfe_ring.py)为径向 MLP 增加时间调制和主干残差，按冻结网络重新拟合 TeaCache 的四次映射。EasyCache 原速度版缓存速度减输入，[终点监督低步数复测](<../../运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>)缓存预测终点减输入。二维模型无视频 token、CFG 或多层注意力开销，采用整个批次共用刷新决策。强制调用数的版本仅用于归因，独立阈值版本更接近原始机制。两者均不能替代原生 DiT 的质量与端到端耗时实测。
+[本轮二维适配](../../studies/synthetic_2d_bayes/low_nfe_ring.py)为径向 MLP 增加时间调制和主干残差，按冻结网络重新拟合 TeaCache 的四次映射。EasyCache 原速度版缓存速度减输入，[终点监督低步数复测](<../运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>)缓存预测终点减输入。二维模型无视频 token、CFG 或多层注意力开销，采用整个批次共用刷新决策。强制调用数的版本仅用于归因，独立阈值版本更接近原始机制。两者均不能替代原生 DiT 的质量与端到端耗时实测。

@@ -82,7 +82,7 @@ plan → make → launch → process → report
 
 执行阶段为 `prepare → execute → collect → summarize → write → process`。worker 返回草稿和收尾观察，由持权的 run 经唯一 write 定稿。研究者可以直接调整部件和流程，不必先建立插件或兼容层。
 
-详细职责与取舍见[架构设计](<docs/设计 Design/架构设计 Architecture Design 研究流水线.md>)，目录、接口和依赖见[代码结构设计](<docs/设计 Design/代码结构设计 Code Structure Design 研究流水线.md>)。两份设计各保持一份完整正文。
+详细职责与取舍见[架构设计](<docs/架构设计 Architecture Design 研究流水线.md>)，目录、接口和依赖见[代码结构设计](<docs/代码结构设计 Code Structure Design 研究流水线.md>)。两份设计各保持一份完整正文。
 
 ```text
 src/rpipe/
@@ -102,8 +102,8 @@ docs/           # 使用、设计、计划及日期记录
 | 文档 | 回答的问题 |
 | --- | --- |
 | [使用指南](<docs/使用指南 Usage Guide 研究流水线.md>) | 怎样配置、运行、改研究代码和查看结果？ |
-| [架构设计](<docs/设计 Design/架构设计 Architecture Design 研究流水线.md>) | 职责、流程和质量目标如何组织？ |
-| [代码结构设计](<docs/设计 Design/代码结构设计 Code Structure Design 研究流水线.md>) | 目录、接口和依赖如何对应架构？ |
+| [架构设计](<docs/架构设计 Architecture Design 研究流水线.md>) | 职责、流程和质量目标如何组织？ |
+| [代码结构设计](<docs/代码结构设计 Code Structure Design 研究流水线.md>) | 目录、接口和依赖如何对应架构？ |
 | [开发计划](<docs/开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>) | 当前工程工作、依赖和验收是什么？ |
 | [缺陷记录](<docs/缺陷记录 Bug Report 研究流水线.md>) | 哪些已确认的问题仍待处理？ |
 | [通用调研](<docs/通用调研 General Search/通用调研 General Research 研究流水线.md>) | 工程机制、方案和来源是什么？ |

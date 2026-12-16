@@ -25,7 +25,8 @@
 | 经验归档 | [CI按影响检查与证据复用（历史原文）](https://github.com/DreamSoul-AI/RPipe/blob/18809718388ed76f22ae40788ddd4dc74fb2bf80/docs/%E7%BB%8F%E9%AA%8C%20Learnings/workspace.md) |
 | 通用调研 | [通用调研 General Search](<通用调研 General Search/>) |
 | 文献调研 | [文献调研 Literature Search](<文献调研 Literature Search/>) |
-| 设计与合同 | [设计与合同](<设计 Design/README.md>) |
+| 代码架构设计 | [架构设计](<架构设计 Architecture Design 研究流水线.md>) |
+| 代码结构设计 | [代码结构设计](<代码结构设计 Code Structure Design 研究流水线.md>) |
 | 开发计划 | [开发计划](<开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>) |
 | 研究计划 | [研究计划](<研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) |
 | 缺陷记录 | [缺陷记录](<缺陷记录 Bug Report 研究流水线.md>) |

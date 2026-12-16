@@ -10,7 +10,7 @@
 
 [Ring dual-time CPU pilot](ring_joint.py) separates the current velocity query from the next integration time. See the [protocol and results](<../../docs/运行记录 Run Record/2026-12-13 Ring 双时间试验.md>).
 
-[diagnose_progress.py](diagnose_progress.py) compares local displacements at matched Euler states. The time head is trained by cross-entropy. Terminal refinement is a control. See the [protocol](<../../docs/研究计划 Research Plan 研究流水线.md>) and [run record](<../../docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>).
+[diagnose_progress.py](diagnose_progress.py) compares local displacements at matched Euler states. The time head is trained by cross-entropy. Terminal refinement is a control. See the [protocol](<../../docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) and [run record](<../../docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>).
 
 ## Earlier zero-backprop policy study
 

@@ -4,5 +4,5 @@
 
 [返回研发文档导航](../README.md)
 
-- [架构设计](<../架构设计 Architecture Design 研究流水线.md>)
-- [代码结构设计](<../代码结构设计 Code Structure Design 研究流水线.md>)
+- [架构设计](<架构设计 Architecture Design 研究流水线.md>)
+- [代码结构设计](<代码结构设计 Code Structure Design 研究流水线.md>)

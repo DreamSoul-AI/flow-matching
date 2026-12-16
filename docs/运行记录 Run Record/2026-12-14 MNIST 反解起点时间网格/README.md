@@ -1,6 +1,6 @@
 # MNIST 每步反解起点的时间网格
 
-2026-12-14 · [研究计划](<../../研究计划 Research Plan 研究流水线.md>) · [代码](../../../studies/mnist_origin/calibrate_euler_grid.py) · [汇总](summary.csv)
+2026-12-14 · [研究计划](<../../研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) · [代码](../../../studies/mnist_origin/calibrate_euler_grid.py) · [汇总](summary.csv)
 
 固定每步反解起点再插值的更新规则，测试调整单调时间网格的效果。沿用三份 MNIST 终点预测权重，在 CPU 上验证。两种测试网格均用相同起点跑独立 Euler 实现，最终输出最大逐像素差为 3.10×10⁻⁶。
 

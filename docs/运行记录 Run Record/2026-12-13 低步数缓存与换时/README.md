@@ -2,7 +2,7 @@
 
 **结论**　单环上，学习换时稳定优于只选一个公共换时点，但未稳定超过强积分器。4、8 次预算优先保留 AB2，16 次优先保留中点法，32 次差距小。先暂停单环选时调参。此次另训了小型径向场以提供时间调制层，不能把分数与旧解析场直接相减。
 
-[论文与仓库旧实现审计](<../../调研 Search/文献调研 Literature Search/文献调研 Literature Search 低步数采样与缓存.md>) · [模型和缓存](../../../studies/synthetic_2d_bayes/low_nfe_ring.py) · [固定预算](../../../studies/synthetic_2d_bayes/benchmark_low_nfe.py) · [独立复测](../../../studies/synthetic_2d_bayes/verify_low_nfe.py)
+[论文与仓库旧实现审计](<../../文献调研 Literature Search/文献调研 Literature Search 低步数采样与缓存.md>) · [模型和缓存](../../../studies/synthetic_2d_bayes/low_nfe_ring.py) · [固定预算](../../../studies/synthetic_2d_bayes/benchmark_low_nfe.py) · [独立复测](../../../studies/synthetic_2d_bayes/verify_low_nfe.py)
 
 ## 复测主结果
 

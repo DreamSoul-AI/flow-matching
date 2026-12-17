@@ -1,6 +1,6 @@
 # MNIST 固定与反解噪声起点
 
-2026-12-14 · [研究计划](<../../研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) · [论文与源码](<../../文献调研 Literature Search/文献调研 Literature Search 图像生成的噪声起点.md>)
+2026-12-14 · [研究计划](<../../研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) · [论文与源码](<../../文献调研 Literature Search/图像生成的噪声起点 文献调研 Literature Search.md>)
 
 ## 同一状态，改变剩余调用次数
 

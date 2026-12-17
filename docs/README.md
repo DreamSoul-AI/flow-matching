@@ -6,9 +6,9 @@
 
 [MNIST 反解起点时间网格](<运行记录 Run Record/2026-12-14 MNIST 反解起点时间网格/README.md>) · [MNIST 长步数稳定性](<运行记录 Run Record/2026-12-14 MNIST 长步数稳定性/README.md>)
 
-[MNIST 起点与预算](<运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [图像生成的噪声起点](<文献调研 Literature Search/文献调研 Literature Search 图像生成的噪声起点.md>)
+[MNIST 起点与预算](<运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [图像生成的噪声起点](<文献调研 Literature Search/图像生成的噪声起点 文献调研 Literature Search.md>)
 
-[固定与反解起点](<运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [Euler 重新插值](<运行记录 Run Record/2026-12-13 Euler 重新插值/README.md>) · [终点监督低步数复测](<运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>) · [旧速度版低步数缓存与换时](<运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [缓存文献与实现审计](<文献调研 Literature Search/文献调研 Literature Search 低步数采样与缓存.md>)
+[固定与反解起点](<运行记录 Run Record/2026-12-13 固定与反解起点/README.md>) · [Euler 重新插值](<运行记录 Run Record/2026-12-13 Euler 重新插值/README.md>) · [终点监督低步数复测](<运行记录 Run Record/2026-12-13 终点监督低步数复测/README.md>) · [旧速度版低步数缓存与换时](<运行记录 Run Record/2026-12-13 低步数缓存与换时/README.md>) · [缓存文献与实现审计](<文献调研 Literature Search/低步数采样与缓存 文献调研 Literature Search.md>)
 
 [250 步配对与 KID 快筛](<运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>)
 

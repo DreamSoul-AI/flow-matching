@@ -31,7 +31,6 @@ jobs:
     timeout-minutes: 5
     outputs:
       cpu: ${{ steps.plan.outputs.cpu }}
-      plan: ${{ steps.plan.outputs.plan }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
@@ -77,6 +76,12 @@ jobs:
           python-version: ${{ matrix.python-version }}
           cache: pip
 
+      - name: Read selected plan
+        uses: actions/download-artifact@v8
+        with:
+          name: unit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rpipe-ci
+
       - name: Prepare evidence directory
         shell: bash
         run: |
@@ -91,8 +96,6 @@ jobs:
 
       - name: Run selected offline CPU checks in one batch
         shell: bash
-        env:
-          PLAN_JSON: ${{ needs.plan.outputs.plan }}
         run: >-
           python tests/ci.py run --kind unit
           2>&1 | tee "$RPIPE_TEST_RESULTS_ROOT/offline.log"
@@ -127,9 +130,13 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - name: Read selected plan
+        uses: actions/download-artifact@v8
+        with:
+          name: unit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rpipe-ci
       - name: Require selected checks and bind success to the tested tree
         env:
-          PLAN_JSON: ${{ needs.plan.outputs.plan }}
           PLAN_RESULT: ${{ needs.plan.result }}
           JOB_RESULT: ${{ needs.unit.result }}
         run: python tests/ci.py gate --kind unit

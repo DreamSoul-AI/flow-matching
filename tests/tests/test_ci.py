@@ -159,6 +159,17 @@ def test_workflow_always_finishes_required_gate_for_docs_and_reuse(filename, gat
     assert data['permissions'] == {'contents': 'read'}
     assert data['jobs']['plan']['permissions'] == {
         'contents': 'read', 'actions': 'read', 'pull-requests': 'read'}
+    assert 'plan' not in data['jobs']['plan']['outputs']
+    consumers = (gate, worker) if filename == 'unit-tests.yml' else (gate,)
+    kind = 'unit' if filename == 'unit-tests.yml' else 'package'
+    for job in consumers:
+        downloads = [step for step in data['jobs'][job]['steps']
+                     if step.get('uses', '').startswith('actions/download-artifact@')]
+        assert len(downloads) == 1
+        assert downloads[0]['with'] == {
+            'name': kind + '-plan-${{ github.run_id }}-${{ github.run_attempt }}',
+            'path': '${{ runner.temp }}/rpipe-ci'}
+        assert all('PLAN_JSON' not in step.get('env', {}) for step in data['jobs'][job]['steps'])
     if filename == 'package-check.yml':
         text = (TESTS.parent / '.github/workflows' / filename).read_text()
         assert text.count('pip==26.2.2') == 2
@@ -268,10 +279,45 @@ def test_document_plan_and_required_gate_run_without_site_packages(tmp_path):
     assert plan_result.returncode == 0, plan_result.stderr
     plan = json.loads((tmp_path / 'rpipe-ci/plan.json').read_text())
     assert not plan['cpu'] and not plan['package']
-    env.update(PLAN_JSON=json.dumps(plan), PLAN_RESULT='success', JOB_RESULT='skipped')
+    assert 'plan=' not in output.read_text()
+    env.update(PLAN_RESULT='success', JOB_RESULT='skipped')
     result = subprocess.run([sys.executable, '-S', str(tests / 'ci.py'), 'gate', '--kind', 'unit'],
                             cwd=repo, env=env, capture_output=True, text=True, timeout=15)
     assert result.returncode == 0, result.stderr
     proof = json.loads((tmp_path / 'rpipe-ci/receipt.json').read_text())
     assert proof['tree'] == git('rev-parse', 'HEAD^{tree}')
     print(f'document plan and gate seconds: {time.perf_counter() - started:.3f}')
+
+
+@pytest.mark.parametrize('action,kind', [('run', 'unit'), ('gate', 'unit'), ('gate', 'package')])
+def test_large_file_plan_preserves_selection_and_gate(ci, monkeypatch, tmp_path, action, kind):
+    plan = ci.configure(ci.build_plan('pull_request', pr_event(), 'refs/pull/7/merge'), kind, 'owner/repo')
+    plan.update(changed=[f'docs/记录 Records/研究记录 Research Record/试验-{i:04d}.md' for i in range(2000)],
+                targets=['tests/rpipe/test_architecture.py', 'tests/rpipe/test_main.py'],
+                cpu=True, package=True)
+    payload = json.dumps(plan).encode('utf-8')
+    assert len(payload) > 135401
+    output = tmp_path / 'rpipe-ci'
+    output.mkdir()
+    (output / 'plan.json').write_bytes(payload)
+    event = tmp_path / 'event.json'
+    event.write_text(json.dumps(pr_event()))
+    values = dict(RUNNER_TEMP=str(tmp_path), GITHUB_EVENT_PATH=str(event),
+                  GITHUB_REPOSITORY='owner/repo', GITHUB_RUN_ID='100', GITHUB_RUN_ATTEMPT='1',
+                  PLAN_RESULT='success', JOB_RESULT='success')
+    for key, value in values.items():
+        monkeypatch.setenv(key, value)
+    monkeypatch.delenv('PLAN_JSON', raising=False)
+    monkeypatch.setattr(sys, 'argv', ['ci.py', action, '--kind', kind])
+    calls = []
+    monkeypatch.setattr(ci.subprocess, 'call', lambda command, cwd: calls.append(command) or 0)
+    assert ci.main() == 0
+    assert (output / 'plan.json').read_bytes() == payload
+    if action == 'run':
+        assert calls[0][-2:] == plan['targets']
+    else:
+        proof = json.loads((output / 'receipt.json').read_text())
+        assert proof['tree'] == plan['tree'] and proof['fingerprint'] == plan['fingerprint']
+        monkeypatch.setenv('JOB_RESULT', 'failure')
+        with pytest.raises(ValueError, match='required CI job'):
+            ci.main()

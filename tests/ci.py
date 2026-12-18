@@ -193,11 +193,12 @@ def main() -> int:
         with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as handle:
             for key in ('cpu', 'package', 'matrix'):
                 handle.write(key + '=' + json.dumps(plan[key]) + '\n')
-            handle.write('plan=' + json.dumps(plan) + '\n')
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:
             handle.write('```json\n' + json.dumps(plan, indent=2) + '\n```\n')
     else:
-        plan = json.loads(os.environ['PLAN_JSON'])
+        # The plan artifact is shared across jobs; large path lists must not be
+        # placed in a single environment variable (Linux exec size limit).
+        plan = json.loads((output / 'plan.json').read_text(encoding='utf-8'))
         if args.action == 'run':
             command = [sys.executable, str(REPO / 'tests/run.py'), '--offline', '--timeout-seconds', '1200',
                        '--', '--basetemp', str(Path(os.environ['RUNNER_TEMP']) / 'pytest-offline'), *plan['targets']]

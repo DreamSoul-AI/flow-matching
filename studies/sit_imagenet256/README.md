@@ -1,10 +1,10 @@
 # SiT-XL/2 (ImageNet 256×256) Flow Matching Studies
 
-[250 步配对与 KID 快筛](<../../docs/运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>) · [Sampler](compare_progress.py) · [KID](quick_kid.py) · [Precision check](check_time_precision.py)
+[250 步配对与 KID 快筛](<../../docs/记录 Records/运行记录 Run Record/2026-12-13 同步数校准与快速评测.md>) · [Sampler](compare_progress.py) · [KID](quick_kid.py) · [Precision check](check_time_precision.py)
 
 ## Real ImageNet 256 evaluation
 
-Run [sample_imagenet.py](sample_imagenet.py) and [evaluate_imagenet.py](evaluate_imagenet.py) in separate environments as described in the [run record](<../../docs/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>). Only a balanced 50,000-image run uses the 50k metric. Small runs are pipeline checks.
+Run [sample_imagenet.py](sample_imagenet.py) and [evaluate_imagenet.py](evaluate_imagenet.py) in separate environments as described in the [run record](<../../docs/记录 Records/运行记录 Run Record/2026-12-13 逐步校准与真实参考评测.md>). Only a balanced 50,000-image run uses the 50k metric. Small runs are pipeline checks.
 
 ## Historical teacher comparisons
 

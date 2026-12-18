@@ -2,7 +2,7 @@
 
 本课题研究 **在固定调用预算下，能否学会以非单调的顺序查询 Flow Matching 模型**。模型直接预测配对的 $X_1$。我们分开考察模型给出的当前终点预测、下一次查询的时间与位置，以及探查结果怎样进入后续更新。
 
-本轮已收尾。单一 $T'$ 校准和从初始噪声直接远探，在已测 ImageNet JiT 条件下均未支持继续推进。以后从真实中间状态检验查询顺序本身的价值。 [阶段结论与接续条件](<docs/研究记录 Research Record/2026-12-15 非单调查询阶段收尾.md>)
+本轮已收尾。单一 $T'$ 校准和从初始噪声直接远探，在已测 ImageNet JiT 条件下均未支持继续推进。以后从真实中间状态检验查询顺序本身的价值。 [阶段结论与接续条件](<docs/记录 Records/研究记录 Research Record/2026-12-15 非单调查询阶段收尾.md>)
 
 ## 研究概念
 
@@ -14,14 +14,14 @@
 
 | 已验证的问题 | 结果 |
 | --- | --- |
-| 能否估准参考 $T'$ | 六个二维数据集、13 个训练模型分别校准。八峰和九宫格的四个模型在加密校准后，九成需校正样本的绝对误差小于 0.008。见[逐模型精度](<docs/运行记录 Run Record/2026-12-14 T-prime 逐数据逐模型精度/README.md>)。 |
-| 能否保留多个候选时间 | 在 Oracle 离线验证中，单环 1,087 个真实多解输出有 1,036 个同时命中参考时间段，九宫格仍漏分支。见[候选概率曲线](<docs/运行记录 Run Record/2026-12-14 T-prime 当前状态概率曲线/README.md>)。 |
-| 单标量校准能否改善完整生成 | 单环同预算闭环一胜两负。JiT 的首步模糊预测已经能读到接近 0.99，加状态条件后现象仍在。见[单环闭环](<docs/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/README.md>)和[JiT 读数](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 终点轨迹/README.md>)。 |
-| 回退或远探是否抵得过一次正常查询 | JiT 的单次回退在相同后续网格和调用数下均值更差。从初始噪声直接远探再回 0.1，带回速度的做法也未在 12 条留出轨迹中赢过原 Euler。见[原网格回退](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 原网格回退/README.md>)与[远探和速度 EMA](<docs/运行记录 Run Record/2026-12-15 ImageNet JiT 远探与速度记忆/README.md>)。 |
+| 能否估准参考 $T'$ | 六个二维数据集、13 个训练模型分别校准。八峰和九宫格的四个模型在加密校准后，九成需校正样本的绝对误差小于 0.008。见[逐模型精度](<docs/记录 Records/运行记录 Run Record/2026-12-14 T-prime 逐数据逐模型精度/README.md>)。 |
+| 能否保留多个候选时间 | 在 Oracle 离线验证中，单环 1,087 个真实多解输出有 1,036 个同时命中参考时间段，九宫格仍漏分支。见[候选概率曲线](<docs/记录 Records/运行记录 Run Record/2026-12-14 T-prime 当前状态概率曲线/README.md>)。 |
+| 单标量校准能否改善完整生成 | 单环同预算闭环一胜两负。JiT 的首步模糊预测已经能读到接近 0.99，加状态条件后现象仍在。见[单环闭环](<docs/记录 Records/运行记录 Run Record/2026-12-14 Ring T-prime 闭环生成/README.md>)和[JiT 读数](<docs/记录 Records/运行记录 Run Record/2026-12-15 ImageNet JiT 终点轨迹/README.md>)。 |
+| 回退或远探是否抵得过一次正常查询 | JiT 的单次回退在相同后续网格和调用数下均值更差。从初始噪声直接远探再回 0.1，带回速度的做法也未在 12 条留出轨迹中赢过原 Euler。见[原网格回退](<docs/记录 Records/运行记录 Run Record/2026-12-15 ImageNet JiT 原网格回退/README.md>)与[远探和速度 EMA](<docs/记录 Records/运行记录 Run Record/2026-12-15 ImageNet JiT 远探与速度记忆/README.md>)。 |
 
-[终点校准历史记录](<docs/研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>) · [运行记录导航](<docs/运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>)
+[终点校准历史记录](<docs/记录 Records/研究记录 Research Record/2026-12-14 终点偏差与候选时间.md>) · [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) · [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) · [运行记录导航](<docs/记录 Records/运行记录 Run Record/2026-12-14 终点估计与采样实验索引.md>)
 
-[二维实验入口](studies/synthetic_2d_bayes/README.md) · [SiT／ImageNet 试验](studies/sit_imagenet256/README.md) · [MNIST 时间与起点对照](<docs/运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [早期六分布复评](<docs/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
+[二维实验入口](studies/synthetic_2d_bayes/README.md) · [SiT／ImageNet 试验](studies/sit_imagenet256/README.md) · [MNIST 时间与起点对照](<docs/记录 Records/运行记录 Run Record/2026-12-14 MNIST 起点与预算/README.md>) · [早期六分布复评](<docs/记录 Records/运行记录 Run Record/2026-12-13 六分布MMD复评/README.md>)
 
 ---
 
@@ -104,14 +104,14 @@ docs/           # 使用、设计、计划及日期记录
 | [使用指南](<docs/使用指南 Usage Guide 研究流水线.md>) | 怎样配置、运行、改研究代码和查看结果？ |
 | [架构设计](<docs/架构设计 Architecture Design 研究流水线.md>) | 职责、流程和质量目标如何组织？ |
 | [代码结构设计](<docs/代码结构设计 Code Structure Design 研究流水线.md>) | 目录、接口和依赖如何对应架构？ |
-| [开发计划](<docs/开发计划 Development Plan/开发计划 Development Plan 研究流水线.md>) | 当前工程工作、依赖和验收是什么？ |
+| [开发计划](<docs/开发计划 Development Plan 研究流水线.md>) | 当前工程工作、依赖和验收是什么？ |
 | [缺陷记录](<docs/缺陷记录 Bug Report 研究流水线.md>) | 哪些已确认的问题仍待处理？ |
-| [通用调研](<docs/通用调研 General Search/研究流水线 通用调研 General Research.md>) | 工程机制、方案和来源是什么？ |
-| [文献调研](<docs/文献调研 Literature Search/研究流水线 文献调研 Literature Review.md>) | 已有研究和证据支持什么？ |
-| [研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>) | 科学问题、实验协议和判据是什么？ |
-| [开发记录](<docs/开发记录 Development Record/>) / [运行记录](<docs/运行记录 Run Record/>) | 具体版本改过什么、实际运行结果和限制是什么？ |
+| [通用调研](<docs/研究流水线 通用调研 General Research.md>) | 工程机制、方案和来源是什么？ |
+| [文献调研](<docs/研究流水线 文献调研 Literature Review.md>) | 已有研究和证据支持什么？ |
+| [研究计划](<docs/研究计划 Research Plan 研究流水线.md>) | 科学问题、实验协议和判据是什么？ |
+| [开发记录](<docs/记录 Records/开发记录 Development Record>) / [运行记录](<docs/记录 Records/运行记录 Run Record>) | 具体版本改过什么、实际运行结果和限制是什么？ |
 
-已有 CPU 使用旅程、CUDA 短配对和固定历史版本的完整研究验证。它们各自绑定代码、环境与协议，不代表当前任意改动已取得科学验收。采用范围从[使用走查记录](<docs/运行记录 Run Record/2026-11-02 模板使用走查.md>)和[外部路径验证](<docs/运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)追溯。
+已有 CPU 使用旅程、CUDA 短配对和固定历史版本的完整研究验证。它们各自绑定代码、环境与协议，不代表当前任意改动已取得科学验收。采用范围从[使用走查记录](<docs/记录 Records/运行记录 Run Record/2026-11-02 模板使用走查.md>)和[外部路径验证](<docs/记录 Records/运行记录 Run Record/2026-11-04 外部路径链接与CPU旅程.md>)追溯。
 
 ## 参与开发
 

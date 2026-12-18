@@ -13,8 +13,8 @@
 - [项目首页](README.md) 维护用途、安装和使用方式。
 
 - [研发文档导航](docs/README.md) 定位现行设计、计划与历史记录。
-- 本课题的积分基线在每步用当前状态和模型的终点预测换算速度，以同一时间网格核对反解重插值和 Euler 数值等价。研究中的候选时间 T′ 描述当前预测点与参考路径的位置关系，和实际下一次查询时间分别记录。逐模型校准与完整生成采用独立验收，见[研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)。
-- 收到跨对话巡检时，先向用户点明巡检来源，复述对方要解决的问题、与当前目标的关系及准备如何处理，再执行或回报。以用户最新指示为准。见[研究计划](<docs/研究计划 Research Plan/研究计划 Research Plan 研究流水线.md>)与[巡检目标和复述示例](<docs/经验 Learnings/nonmonotonic-flow-matching-巡检目标与执行前复述.md>)。
+- 本课题的积分基线在每步用当前状态和模型的终点预测换算速度，以同一时间网格核对反解重插值和 Euler 数值等价。研究中的候选时间 T′ 描述当前预测点与参考路径的位置关系，和实际下一次查询时间分别记录。逐模型校准与完整生成采用独立验收，见[研究计划](<docs/研究计划 Research Plan 研究流水线.md>)。
+- 收到跨对话巡检时，先向用户点明巡检来源，复述对方要解决的问题、与当前目标的关系及准备如何处理，再执行或回报。以用户最新指示为准。见[研究计划](<docs/研究计划 Research Plan 研究流水线.md>)与[巡检目标和复述示例](<docs/nonmonotonic-flow-matching-巡检目标与执行前复述.md>)。
 
 
 
@@ -84,3 +84,8 @@
 - 单项更新：[Workspace a9da11e](https://github.com/DreamSoul-AI/workspace/tree/a9da11e30412aa3ec52a88cf76150da129b5063b)。文档按用途和目标读者组织正文，补齐独立阅读所需的背景与依据；保留原整版采用基线及项目约定。
 
 - 单项更新：[Workspace 0f8d1f9](https://github.com/DreamSoul-AI/workspace/tree/0f8d1f9f5664ea817099ba5e52cd1e671f61475d)。采用按文档职责归位与目录调整核验条款，本轮仅整理现有文档、入口和引用，保留原整版基线、项目专有规则、任务与验收条件。
+
+
+## 当前 docs 文档布局
+
+当前生效的设计、计划、使用指南及各课题调研平铺在 `docs/` 根目录，由 [文档导航](docs/README.md) 提供入口。按日流水归入 `docs/记录 Records/` 下的开发、运行和研究记录目录。新增正文按主题分篇，不再建立计划、设计、开发或调研分类壳子。此约定承接 [Workspace 方案 A](https://github.com/DreamSoul-AI/workspace/blob/3031d8b68fbd3e173282ecd8120d8f0be782a486/templates/software-engineering/AGENTS.template.md)，文档角色和既有历史事实按原文保留。

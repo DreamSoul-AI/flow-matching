@@ -12,7 +12,7 @@ from scipy.spatial import cKDTree
 from benchmark_fields import FIELDS, RADIAL, field_for, inputs, reference
 from ring_residual import GRID, H, K, WIDTH, simulate
 
-LOCK = Path(__file__).resolve().parents[2] / "docs/运行记录 Run Record/2026-12-13 Ring 留出残差/locked.json"
+LOCK = Path(__file__).resolve().parents[2] / "docs/记录 Records/运行记录 Run Record/2026-12-13 Ring 留出残差/locked.json"
 CAL = (1200, 1201)
 TEST = tuple(range(1300, 1308))
 SIZE = 128

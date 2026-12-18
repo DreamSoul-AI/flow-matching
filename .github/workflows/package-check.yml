@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       package: ${{ steps.plan.outputs.package }}
+      artifact_id: ${{ steps.upload-plan.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -45,6 +46,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python tests/ci.py plan --kind package
       - name: Retain selection evidence
+        id: upload-plan
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -144,7 +146,8 @@ jobs:
       - name: Read selected plan
         uses: actions/download-artifact@v8
         with:
-          name: package-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.plan.outputs.artifact_id }}
+          merge-multiple: true
           path: ${{ runner.temp }}/rpipe-ci
       - name: Require selected checks and bind success to the tested tree
         env:

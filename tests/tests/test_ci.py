@@ -160,6 +160,9 @@ def test_workflow_always_finishes_required_gate_for_docs_and_reuse(filename, gat
     assert data['jobs']['plan']['permissions'] == {
         'contents': 'read', 'actions': 'read', 'pull-requests': 'read'}
     assert 'plan' not in data['jobs']['plan']['outputs']
+    assert data['jobs']['plan']['outputs']['artifact_id'] == '${{ steps.upload-plan.outputs.artifact-id }}'
+    upload = next(step for step in data['jobs']['plan']['steps'] if step.get('id') == 'upload-plan')
+    assert upload['uses'].startswith('actions/upload-artifact@')
     consumers = (gate, worker) if filename == 'unit-tests.yml' else (gate,)
     kind = 'unit' if filename == 'unit-tests.yml' else 'package'
     for job in consumers:
@@ -167,7 +170,8 @@ def test_workflow_always_finishes_required_gate_for_docs_and_reuse(filename, gat
                      if step.get('uses', '').startswith('actions/download-artifact@')]
         assert len(downloads) == 1
         assert downloads[0]['with'] == {
-            'name': kind + '-plan-${{ github.run_id }}-${{ github.run_attempt }}',
+            'artifact-ids': '${{ needs.plan.outputs.artifact_id }}',
+            'merge-multiple': 'true',
             'path': '${{ runner.temp }}/rpipe-ci'}
         assert all('PLAN_JSON' not in step.get('env', {}) for step in data['jobs'][job]['steps'])
     if filename == 'package-check.yml':

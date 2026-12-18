@@ -31,6 +31,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       cpu: ${{ steps.plan.outputs.cpu }}
+      artifact_id: ${{ steps.upload-plan.outputs.artifact-id }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
       - uses: actions/checkout@v7
@@ -46,6 +47,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python tests/ci.py plan --kind unit
       - name: Retain selection evidence
+        id: upload-plan
         if: always()
         uses: actions/upload-artifact@v7
         with:
@@ -79,7 +81,8 @@ jobs:
       - name: Read selected plan
         uses: actions/download-artifact@v8
         with:
-          name: unit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.plan.outputs.artifact_id }}
+          merge-multiple: true
           path: ${{ runner.temp }}/rpipe-ci
 
       - name: Prepare evidence directory
@@ -133,7 +136,8 @@ jobs:
       - name: Read selected plan
         uses: actions/download-artifact@v8
         with:
-          name: unit-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          artifact-ids: ${{ needs.plan.outputs.artifact_id }}
+          merge-multiple: true
           path: ${{ runner.temp }}/rpipe-ci
       - name: Require selected checks and bind success to the tested tree
         env:
